@@ -1,7 +1,9 @@
 /* 姓名：吴君龙 | 学号：24001010912 | 时间：2026-12-16 | 大模型：DeepSeek-V4.1-Flash-1214 */
 /* 公共 JS：API 请求封装 + 登录状态管理 + 离线演示数据兜底 */
 
-const wjl_BASE_URL = 'http://localhost:8912/api';
+// 自动适配当前访问地址（协议+域名+端口），无论 localhost / 局域网IP / 部署域名都能用
+const wjl_BASE_ORIGIN = window.location.origin; // 例如 http://localhost:8912 或 http://192.168.1.5:8912
+const wjl_BASE_URL = wjl_BASE_ORIGIN + '/api';
 
 // ========== 本地演示数据（GitHub Pages 等无后端环境时兜底，数据与数据库初始数据一致） ==========
 const wjl_OFFLINE_COMICS = [

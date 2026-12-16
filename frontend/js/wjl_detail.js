@@ -3,10 +3,10 @@
 
 // 漫画封面图片映射
 const wjl_COVER_IMAGES = {
-  1: 'images/douluo.jpg', 2: 'images/huyao.jpg', 3: 'images/yiren.jpg',
-  4: 'images/modao.jpg', 5: 'images/kuaige.jpg', 6: 'images/shixiong.jpg',
-  7: 'images/lingjian.jpg', 8: 'images/wangpai.jpg', 9: 'images/qijing.jpg',
-  10: 'images/yaoshen.jpg'
+  1: '/images/douluo.jpg', 2: '/images/huyao.jpg', 3: '/images/yiren.jpg',
+  4: '/images/modao.jpg', 5: '/images/kuaige.jpg', 6: '/images/shixiong.jpg',
+  7: '/images/lingjian.jpg', 8: '/images/wangpai.jpg', 9: '/images/qijing.jpg',
+  10: '/images/yaoshen.jpg'
 };
 
 // 从 URL 获取漫画 id
@@ -19,7 +19,7 @@ async function wjl_loadDetail() {
     const wjl_comic = wjl_res.data;
 
     // 顶部封面背景
-    const wjl_cover = wjl_COVER_IMAGES[wjl_comic.id] || 'images/douluo.jpg';
+    const wjl_cover = wjl_COVER_IMAGES[wjl_comic.id] || '/images/douluo.jpg';
     document.getElementById('wjl_cover_banner').style.backgroundImage = `url('${wjl_cover}')`;
 
     // 标题
@@ -50,7 +50,7 @@ async function wjl_loadDetail() {
 // ========== 渲染章节列表（模拟数据） ==========
 function wjl_renderChapters(wjl_comic) {
   const wjl_grid = document.getElementById('wjl_chapter_grid');
-  const wjl_cover = wjl_COVER_IMAGES[wjl_comic.id] || 'images/douluo.jpg';
+  const wjl_cover = wjl_COVER_IMAGES[wjl_comic.id] || '/images/douluo.jpg';
 
   // 模拟 6 个章节
   for (let i = 1; i <= 6; i++) {
@@ -151,16 +151,26 @@ async function wjl_addShelf() {
   alert(wjl_res.code === 0 ? '已加入书架' : wjl_res.msg);
 }
 
-// ========== 加载 AI 智能推荐 ==========
+// ========== 加载 AI 智能推荐（异步，不阻塞页面）==========
 async function wjl_loadAI() {
-  const wjl_res = await wjl_fetch(`/ai/recommend?comic_id=${wjl_comicId}`);
-  if (wjl_res.code === 0) {
-    document.getElementById('wjl_ai_text').textContent = wjl_res.data.ai_comment;
-    document.getElementById('wjl_ai_tag').textContent = wjl_res.data.tag;
+  const wjl_textEl = document.getElementById('wjl_ai_text');
+  const wjl_tagEl = document.getElementById('wjl_ai_tag');
+  // 先显示"思考中"占位，避免空白造成"卡住"错觉
+  if (wjl_textEl) wjl_textEl.textContent = '小漫正在思考中…';
+  if (wjl_tagEl) wjl_tagEl.textContent = 'AI 生成中';
+  try {
+    const wjl_res = await wjl_fetch(`/ai/recommend?comic_id=${wjl_comicId}`);
+    if (wjl_res.code === 0) {
+      if (wjl_textEl) wjl_textEl.textContent = wjl_res.data.ai_comment;
+      if (wjl_tagEl) wjl_tagEl.textContent = wjl_res.data.tag;
+    }
+  } catch (wjl_err) {
+    if (wjl_textEl) wjl_textEl.textContent = '推荐加载失败，稍后再试～';
   }
 }
 
 // ========== 初始化 ==========
 wjl_loadDetail();
 wjl_loadComments();
-wjl_loadAI();
+// 延迟 300ms 再请求 AI，让页面主体先渲染出来，观感更流畅
+setTimeout(wjl_loadAI, 300);

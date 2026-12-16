@@ -1,12 +1,12 @@
 /* 姓名：吴君龙 | 学号：24001010912 | 时间：2026-12-10 | 大模型：Trae */
 /* 书架页逻辑：加载书架列表 */
 
-// 漫画封面图片映射
+// 漫画封面图片映射（用根绝对路径，无论从哪个 URL 访问都正确解析）
 const wjl_COVER_IMAGES = {
-  1: 'images/douluo.jpg', 2: 'images/huyao.jpg', 3: 'images/yiren.jpg',
-  4: 'images/modao.jpg', 5: 'images/kuaige.jpg', 6: 'images/shixiong.jpg',
-  7: 'images/lingjian.jpg', 8: 'images/wangpai.jpg', 9: 'images/qijing.jpg',
-  10: 'images/yaoshen.jpg'
+  1: '/images/douluo.jpg', 2: '/images/huyao.jpg', 3: '/images/yiren.jpg',
+  4: '/images/modao.jpg', 5: '/images/kuaige.jpg', 6: '/images/shixiong.jpg',
+  7: '/images/lingjian.jpg', 8: '/images/wangpai.jpg', 9: '/images/qijing.jpg',
+  10: '/images/yaoshen.jpg'
 };
 
 // ========== 加载书架 ==========
@@ -36,7 +36,9 @@ async function wjl_loadShelf() {
     wjl_list.forEach((wjl_item) => {
       // 接口返回字段：comic_id / title / cover / chapter_count / last_chapter
       const wjl_comicId = wjl_item.comic_id || wjl_item.id;
-      const wjl_cover = wjl_item.cover || (wjl_COVER_IMAGES[wjl_comicId] || 'images/douluo.jpg');
+      // cover 数据库存的是 "/images/xxx.jpg"（根绝对路径），直接用，
+      // 无论从 localhost 还是局域网IP 访问，都解析到域名根目录
+      const wjl_cover = wjl_item.cover || wjl_COVER_IMAGES[wjl_comicId] || '/images/douluo.jpg';
       const wjl_badge = wjl_item.last_chapter ? `<div class="wjl_shelf_badge">${wjl_item.last_chapter}话</div>` : '';
 
       const wjl_div = document.createElement('div');
@@ -44,12 +46,12 @@ async function wjl_loadShelf() {
       wjl_div.onclick = () => { location.href = `detail.html?id=${wjl_comicId}`; };
       wjl_div.innerHTML = `
         <div class="wjl_shelf_cover">
-          <img src="${wjl_cover}" alt="${wjl_item.title}">
+          <img src="${wjl_cover}" alt="${wjl_item.title}" loading="lazy">
           ${wjl_badge}
           <div class="wjl_shelf_remove" title="取消收藏">×</div>
         </div>
         <div class="wjl_shelf_title">${wjl_item.title}</div>
-        <div class="wjl_shelf_progress">${wjl_item.chapter_count || 0}话/${wjl_item.views || 0}人看过</div>
+        <div class="wjl_progress">${wjl_item.chapter_count || 0}话/${wjl_item.views || 0}人看过</div>
       `;
       // 绑定"取消收藏"（阻止冒泡，避免触发跳转详情页）
       const wjl_removeBtn = wjl_div.querySelector('.wjl_shelf_remove');

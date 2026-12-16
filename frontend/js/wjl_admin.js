@@ -1,7 +1,7 @@
 /* 姓名：吴君龙 | 学号：24001010912 | 时间：2026-12-14 | 大模型：Trae */
 /* 后台管理逻辑：登录 + CRUD + Canvas 图表 */
 
-const wjl_API = 'http://localhost:8912/api';
+const wjl_API = window.location.origin + '/api';
 
 // ========== 登录 ==========
 async function wjl_doAdminLogin() {
