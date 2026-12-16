@@ -36,10 +36,10 @@ async function wjl_loadShelf() {
     wjl_list.forEach((wjl_item) => {
       // 接口返回字段：comic_id / title / cover / chapter_count / last_chapter
       const wjl_comicId = wjl_item.comic_id || wjl_item.id;
-      // cover 可能是 "/images/xxx.jpg"（数据库）或 "images/xxx.jpg"（本地映射），统一用基础路径拼接
+      // cover 数据库存的是 "/images/xxx.jpg"，去掉开头 "/" 变成相对路径 "images/xxx.jpg"
+      // 书架页位于根目录，相对路径即可正确解析到 http://localhost:8912/images/xxx.jpg
       let wjl_cover = wjl_item.cover || wjl_COVER_IMAGES[wjl_comicId] || 'images/douluo.jpg';
-      // 去掉开头的 "/"，拼接成相对路径，避免绝对路径在 file:// 或子路径下失效
-      wjl_cover = wjl_BASE_URL.replace(/\/$/, '') + '/' + wjl_cover.replace(/^\//, '');
+      wjl_cover = wjl_cover.replace(/^\//, '');
       const wjl_badge = wjl_item.last_chapter ? `<div class="wjl_shelf_badge">${wjl_item.last_chapter}话</div>` : '';
 
       const wjl_div = document.createElement('div');
