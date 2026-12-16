@@ -5,18 +5,18 @@
 const wjl_BADGES = ['脑洞TOP10', '强强TOP10', '热血推荐', '高分必看', '编辑精选'];
 
 // 漫画封面图片映射（按数据库 comic.id 对应文件名）
-// 用根绝对路径 "/images/xxx.jpg"，无论从哪个 URL 访问都解析到域名根目录
+// 用相对路径 "images/xxx.jpg"，兼容 localhost 根路径与 GitHub Pages 子路径部署
 const wjl_COVER_IMAGES = {
-  1: '/images/douluo.jpg',    // 斗罗大陆
-  2: '/images/huyao.jpg',     // 狐妖小红娘
-  3: '/images/yiren.jpg',    // 一人之下
-  4: '/images/modao.jpg',    // 魔道祖师
-  5: '/images/kuaige.jpg',   // 快把我哥带走
-  6: '/images/shixiong.jpg', // 尸兄
-  7: '/images/lingjian.jpg', // 从前有座灵剑山
-  8: '/images/wangpai.jpg', // 王牌御史
-  9: '/images/qijing.jpg',    // 中国惊奇先生
-  10: '/images/yaoshen.jpg'  // 妖神记
+  1: 'images/douluo.jpg',    // 斗罗大陆
+  2: 'images/huyao.jpg',     // 狐妖小红娘
+  3: 'images/yiren.jpg',    // 一人之下
+  4: 'images/modao.jpg',    // 魔道祖师
+  5: 'images/kuaige.jpg',   // 快把我哥带走
+  6: 'images/shixiong.jpg', // 尸兄
+  7: 'images/lingjian.jpg', // 从前有座灵剑山
+  8: 'images/wangpai.jpg', // 王牌御史
+  9: 'images/qijing.jpg',    // 中国惊奇先生
+  10: 'images/yaoshen.jpg'  // 妖神记
 };
 
 // ========== 轮播 Banner 自动播放 + 手动滑动 ==========
@@ -121,7 +121,7 @@ async function wjl_loadComics() {
 
     wjl_list.forEach((wjl_comic, wjl_i) => {
       // 用真实封面图片
-      const wjl_coverUrl = wjl_COVER_IMAGES[wjl_comic.id] || '/images/douluo.jpg';
+      const wjl_coverUrl = wjl_COVER_IMAGES[wjl_comic.id] || 'images/douluo.jpg';
 
       // Grid 推荐（第 2、3 张加 badge）
       const wjl_card = document.createElement('div');

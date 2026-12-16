@@ -3,10 +3,10 @@
 
 // 漫画封面图片映射
 const wjl_COVER_IMAGES = {
-  1: '/images/douluo.jpg', 2: '/images/huyao.jpg', 3: '/images/yiren.jpg',
-  4: '/images/modao.jpg', 5: '/images/kuaige.jpg', 6: '/images/shixiong.jpg',
-  7: '/images/lingjian.jpg', 8: '/images/wangpai.jpg', 9: '/images/qijing.jpg',
-  10: '/images/yaoshen.jpg'
+  1: 'images/douluo.jpg', 2: 'images/huyao.jpg', 3: 'images/yiren.jpg',
+  4: 'images/modao.jpg', 5: 'images/kuaige.jpg', 6: 'images/shixiong.jpg',
+  7: 'images/lingjian.jpg', 8: 'images/wangpai.jpg', 9: 'images/qijing.jpg',
+  10: 'images/yaoshen.jpg'
 };
 
 // localStorage key
@@ -98,7 +98,7 @@ async function wjl_doSearch() {
       const wjl_item = document.createElement('div');
       wjl_item.className = 'wjl_result_item';
       wjl_item.onclick = () => { location.href = `detail.html?id=${wjl_comic.id}`; };
-      const wjl_cover = wjl_COVER_IMAGES[wjl_comic.id] || '/images/douluo.jpg';
+      const wjl_cover = wjl_COVER_IMAGES[wjl_comic.id] || 'images/douluo.jpg';
       wjl_item.innerHTML = `
         <div class="wjl_result_cover">
           <img src="${wjl_cover}" alt="${wjl_comic.title}">

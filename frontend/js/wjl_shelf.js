@@ -1,12 +1,12 @@
 /* 姓名：吴君龙 | 学号：24001010912 | 时间：2026-12-10 | 大模型：Trae */
 /* 书架页逻辑：加载书架列表 */
 
-// 漫画封面图片映射（用根绝对路径，无论从哪个 URL 访问都正确解析）
+// 漫画封面图片映射（相对路径，兼容 localhost 与 GitHub Pages 子路径）
 const wjl_COVER_IMAGES = {
-  1: '/images/douluo.jpg', 2: '/images/huyao.jpg', 3: '/images/yiren.jpg',
-  4: '/images/modao.jpg', 5: '/images/kuaige.jpg', 6: '/images/shixiong.jpg',
-  7: '/images/lingjian.jpg', 8: '/images/wangpai.jpg', 9: '/images/qijing.jpg',
-  10: '/images/yaoshen.jpg'
+  1: 'images/douluo.jpg', 2: 'images/huyao.jpg', 3: 'images/yiren.jpg',
+  4: 'images/modao.jpg', 5: 'images/kuaige.jpg', 6: 'images/shixiong.jpg',
+  7: 'images/lingjian.jpg', 8: 'images/wangpai.jpg', 9: 'images/qijing.jpg',
+  10: 'images/yaoshen.jpg'
 };
 
 // ========== 加载书架 ==========
@@ -36,9 +36,8 @@ async function wjl_loadShelf() {
     wjl_list.forEach((wjl_item) => {
       // 接口返回字段：comic_id / title / cover / chapter_count / last_chapter
       const wjl_comicId = wjl_item.comic_id || wjl_item.id;
-      // cover 数据库存的是 "/images/xxx.jpg"（根绝对路径），直接用，
-      // 无论从 localhost 还是局域网IP 访问，都解析到域名根目录
-      const wjl_cover = wjl_item.cover || wjl_COVER_IMAGES[wjl_comicId] || '/images/douluo.jpg';
+      // cover 数据库存的是 "/images/xxx.jpg"，用 wjl_imgUrl 转成相对路径，兼容子路径部署
+      const wjl_cover = wjl_imgUrl(wjl_item.cover) || wjl_COVER_IMAGES[wjl_comicId] || 'images/douluo.jpg';
       const wjl_badge = wjl_item.last_chapter ? `<div class="wjl_shelf_badge">${wjl_item.last_chapter}话</div>` : '';
 
       const wjl_div = document.createElement('div');
