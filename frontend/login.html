@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<!-- 姓名：吴君龙 | 学号：24001010912 | 时间：2026-12-10 | 大模型：Trae -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>登录 - 腾讯动漫</title>
+  <link rel="stylesheet" href="css/wujunlong.css">
+</head>
+<body>
+  <!-- 页头 -->
+  <header class="wjl_header">
+    <a href="index.html" class="wjl_header_back">‹ 返回</a>
+    <span class="wjl_header_title">登录</span>
+    <span style="width:40px"></span>
+  </header>
+
+  <!-- 提示条 -->
+  <div id="wjl_alert" class="wjl_alert"></div>
+
+  <!-- 表单 -->
+  <div class="wjl_form_wrap">
+    <h2 class="wjl_form_title">欢迎回来</h2>
+
+    <div class="wjl_form_item">
+      <label class="wjl_form_label">用户名</label>
+      <input type="text" id="wjl_username" class="wjl_form_input" placeholder="请输入用户名" autocomplete="off">
+      <div class="wjl_form_error" id="wjl_username_err"></div>
+    </div>
+
+    <div class="wjl_form_item">
+      <label class="wjl_form_label">密码</label>
+      <input type="password" id="wjl_password" class="wjl_form_input" placeholder="请输入密码">
+      <div class="wjl_form_error" id="wjl_password_err"></div>
+    </div>
+
+    <div class="wjl_form_item">
+      <label class="wjl_form_label">图形验证码</label>
+      <div class="wjl_captcha_row">
+        <input type="text" id="wjl_captcha_text" class="wjl_form_input" placeholder="请输入验证码" maxlength="4" autocomplete="off">
+        <div id="wjl_captcha_box" class="wjl_captcha_img" title="点击刷新">点击刷新</div>
+      </div>
+      <div class="wjl_form_error" id="wjl_captcha_text_err"></div>
+    </div>
+
+    <button class="wjl_btn" id="wjl_login_btn">登 录</button>
+
+    <div class="wjl_switch_link">
+      还没有账号？<a href="register.html">立即注册</a>
+    </div>
+  </div>
+
+  <!-- 页脚 -->
+  <footer class="wjl_footer">
+    腾讯动漫 © 2026 | 吴君龙 24001010912
+  </footer>
+
+  <script src="js/wujunlong.js"></script>
+  <script>
+    // 当前验证码 ID
+    let wjl_captchaId = '';
+
+    // 加载验证码
+    async function wjl_loadCaptcha() {
+      const wjl_res = await wjl_fetch('/captcha/generate');
+      if (wjl_res.code === 0) {
+        wjl_captchaId = wjl_res.data.captchaId;
+        document.getElementById('wjl_captcha_box').innerHTML = wjl_res.data.svg;
+      }
+    }
+
+    // 校验单个字段
+    function wjl_checkField(wjl_field) {
+      const wjl_val = document.getElementById('wjl_' + wjl_field).value.trim();
+      const wjl_errEl = document.getElementById('wjl_' + wjl_field + '_err');
+      if (wjl_field === 'username') {
+        if (!wjl_val) { wjl_errEl.textContent = '请输入用户名'; return false; }
+        if (wjl_val.length < 3) { wjl_errEl.textContent = '用户名至少 3 位'; return false; }
+      }
+      if (wjl_field === 'password') {
+        if (!wjl_val) { wjl_errEl.textContent = '请输入密码'; return false; }
+        if (wjl_val.length < 6) { wjl_errEl.textContent = '密码至少 6 位'; return false; }
+      }
+      if (wjl_field === 'captcha_text') {
+        if (!wjl_val) { wjl_errEl.textContent = '请输入验证码'; return false; }
+      }
+      wjl_errEl.textContent = '';
+      return true;
+    }
+
+    // 登录提交
+    async function wjl_doLogin() {
+      const wjl_ok1 = wjl_checkField('username');
+      const wjl_ok2 = wjl_checkField('password');
+      const wjl_ok3 = wjl_checkField('captcha_text');
+      if (!wjl_ok1 || !wjl_ok2 || !wjl_ok3) return;
+
+      const wjl_btn = document.getElementById('wjl_login_btn');
+      wjl_btn.disabled = true;
+      wjl_btn.textContent = '登录中...';
+
+      const wjl_body = {
+        username: document.getElementById('wjl_username').value.trim(),
+        password: document.getElementById('wjl_password').value,
+        captchaId: wjl_captchaId,
+        captchaText: document.getElementById('wjl_captcha_text').value.trim()
+      };
+
+      const wjl_res = await wjl_fetch('/user/login', {
+        method: 'POST',
+        body: JSON.stringify(wjl_body)
+      });
+
+      if (wjl_res.code === 0) {
+        // 保存 token 和用户信息
+        localStorage.setItem('wjl_token', wjl_res.data.token);
+        localStorage.setItem('wjl_user', JSON.stringify(wjl_res.data.user));
+        wjl_showAlert('登录成功，正在跳转...', 'success');
+        setTimeout(() => { location.href = 'index.html'; }, 1000);
+      } else {
+        wjl_showAlert(wjl_res.msg);
+        wjl_btn.disabled = false;
+        wjl_btn.textContent = '登 录';
+        // 登录失败刷新验证码
+        wjl_loadCaptcha();
+        document.getElementById('wjl_captcha_text').value = '';
+      }
+    }
+
+    // 绑定事件
+    document.getElementById('wjl_captcha_box').addEventListener('click', wjl_loadCaptcha);
+    document.getElementById('wjl_login_btn').addEventListener('click', wjl_doLogin);
+
+    // 失焦校验
+    document.getElementById('wjl_username').addEventListener('blur', () => wjl_checkField('username'));
+    document.getElementById('wjl_password').addEventListener('blur', () => wjl_checkField('password'));
+
+    // 页面加载时获取验证码
+    wjl_loadCaptcha();
+  </script>
+</body>
+</html>

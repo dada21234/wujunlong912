@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<!-- 姓名：吴君龙 | 学号：24001010912 | 时间：2026-12-10 | 大模型：Trae -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>注册 - 腾讯动漫</title>
+  <link rel="stylesheet" href="css/wujunlong.css">
+</head>
+<body>
+  <!-- 页头 -->
+  <header class="wjl_header">
+    <a href="login.html" class="wjl_header_back">‹ 返回</a>
+    <span class="wjl_header_title">注册</span>
+    <span style="width:40px"></span>
+  </header>
+
+  <!-- 提示条 -->
+  <div id="wjl_alert" class="wjl_alert"></div>
+
+  <!-- 表单 -->
+  <div class="wjl_form_wrap">
+    <h2 class="wjl_form_title">创建账号</h2>
+
+    <div class="wjl_form_item">
+      <label class="wjl_form_label">用户名</label>
+      <input type="text" id="wjl_username" class="wjl_form_input" placeholder="3-20 位字母或数字" autocomplete="off">
+      <div class="wjl_form_error" id="wjl_username_err"></div>
+    </div>
+
+    <div class="wjl_form_item">
+      <label class="wjl_form_label">昵称</label>
+      <input type="text" id="wjl_nickname" class="wjl_form_input" placeholder="给自己取个昵称" autocomplete="off">
+      <div class="wjl_form_error" id="wjl_nickname_err"></div>
+    </div>
+
+    <div class="wjl_form_item">
+      <label class="wjl_form_label">密码</label>
+      <input type="password" id="wjl_password" class="wjl_form_input" placeholder="至少 6 位">
+      <div class="wjl_form_error" id="wjl_password_err"></div>
+    </div>
+
+    <div class="wjl_form_item">
+      <label class="wjl_form_label">确认密码</label>
+      <input type="password" id="wjl_password2" class="wjl_form_input" placeholder="再次输入密码">
+      <div class="wjl_form_error" id="wjl_password2_err"></div>
+    </div>
+
+    <div class="wjl_form_item">
+      <label class="wjl_form_label">手机号（选填）</label>
+      <input type="tel" id="wjl_phone" class="wjl_form_input" placeholder="11 位手机号" maxlength="11" autocomplete="off">
+      <div class="wjl_form_error" id="wjl_phone_err"></div>
+    </div>
+
+    <button class="wjl_btn" id="wjl_register_btn">注 册</button>
+
+    <div class="wjl_switch_link">
+      已有账号？<a href="login.html">去登录</a>
+    </div>
+  </div>
+
+  <!-- 页脚 -->
+  <footer class="wjl_footer">
+    腾讯动漫 © 2026 | 吴君龙 24001010912
+  </footer>
+
+  <script src="js/wujunlong.js"></script>
+  <script>
+    // 校验单个字段
+    function wjl_checkField(wjl_field) {
+      const wjl_val = document.getElementById('wjl_' + wjl_field).value.trim();
+      const wjl_errEl = document.getElementById('wjl_' + wjl_field + '_err');
+
+      if (wjl_field === 'username') {
+        if (!wjl_val) { wjl_errEl.textContent = '请输入用户名'; return false; }
+        if (wjl_val.length < 3 || wjl_val.length > 20) { wjl_errEl.textContent = '用户名长度需 3-20 位'; return false; }
+        if (!/^[a-zA-Z0-9_]+$/.test(wjl_val)) { wjl_errEl.textContent = '用户名只能含字母、数字、下划线'; return false; }
+      }
+      if (wjl_field === 'nickname') {
+        if (!wjl_val) { wjl_errEl.textContent = '请输入昵称'; return false; }
+      }
+      if (wjl_field === 'password') {
+        if (!wjl_val) { wjl_errEl.textContent = '请输入密码'; return false; }
+        if (wjl_val.length < 6) { wjl_errEl.textContent = '密码至少 6 位'; return false; }
+      }
+      if (wjl_field === 'password2') {
+        const wjl_pwd = document.getElementById('wjl_password').value;
+        if (!wjl_val) { wjl_errEl.textContent = '请再次输入密码'; return false; }
+        if (wjl_val !== wjl_pwd) { wjl_errEl.textContent = '两次密码不一致'; return false; }
+      }
+      if (wjl_field === 'phone') {
+        if (wjl_val && !/^1[3-9]\d{9}$/.test(wjl_val)) { wjl_errEl.textContent = '手机号格式不正确'; return false; }
+      }
+      wjl_errEl.textContent = '';
+      return true;
+    }
+
+    // 注册提交
+    async function wjl_doRegister() {
+      const wjl_ok1 = wjl_checkField('username');
+      const wjl_ok2 = wjl_checkField('nickname');
+      const wjl_ok3 = wjl_checkField('password');
+      const wjl_ok4 = wjl_checkField('password2');
+      const wjl_ok5 = wjl_checkField('phone');
+      if (!wjl_ok1 || !wjl_ok2 || !wjl_ok3 || !wjl_ok4 || !wjl_ok5) return;
+
+      const wjl_btn = document.getElementById('wjl_register_btn');
+      wjl_btn.disabled = true;
+      wjl_btn.textContent = '注册中...';
+
+      const wjl_body = {
+        username: document.getElementById('wjl_username').value.trim(),
+        nickname: document.getElementById('wjl_nickname').value.trim(),
+        password: document.getElementById('wjl_password').value,
+        phone: document.getElementById('wjl_phone').value.trim() || null
+      };
+
+      const wjl_res = await wjl_fetch('/user/register', {
+        method: 'POST',
+        body: JSON.stringify(wjl_body)
+      });
+
+      if (wjl_res.code === 0) {
+        wjl_showAlert('注册成功，请登录', 'success');
+        setTimeout(() => { location.href = 'login.html'; }, 1500);
+      } else {
+        wjl_showAlert(wjl_res.msg);
+        wjl_btn.disabled = false;
+        wjl_btn.textContent = '注 册';
+      }
+    }
+
+    // 绑定失焦校验
+    ['username', 'nickname', 'password', 'password2', 'phone'].forEach(wjl_f => {
+      document.getElementById('wjl_' + wjl_f).addEventListener('blur', () => wjl_checkField(wjl_f));
+    });
+
+    document.getElementById('wjl_register_btn').addEventListener('click', wjl_doRegister);
+  </script>
+</body>
+</html>
