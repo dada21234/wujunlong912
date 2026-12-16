@@ -1,7 +1,9 @@
 /* 姓名：吴君龙 | 学号：24001010912 | 时间：2026-12-10 | 大模型：Trae */
 /* 公共 JS：API 请求封装 + 登录状态管理 */
 
-const wjl_BASE_URL = 'http://localhost:8912/api';
+// 自动适配当前访问地址（协议+域名+端口），无论 localhost / 局域网IP / 部署域名都能用
+const wjl_BASE_ORIGIN = window.location.origin; // 例如 http://localhost:8912 或 http://192.168.1.5:8912
+const wjl_BASE_URL = wjl_BASE_ORIGIN + '/api';
 
 /**
  * 统一 fetch 封装
