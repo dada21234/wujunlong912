@@ -1,0 +1,216 @@
+/* 姓名：吴君龙 | 学号：24001010912 | 时间：2026-12-10 | 大模型：Trae */
+/* 搜索页样式 - 对照腾讯动漫参考图 */
+
+/* ========== 顶部搜索栏 ========== */
+.wjl_search_top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.wjl_back {
+  font-size: 28px;
+  color: #333;
+  text-decoration: none;
+  font-weight: bold;
+  line-height: 1;
+}
+
+.wjl_search_box {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f5f5f5;
+  border-radius: 20px;
+  padding: 8px 16px;
+}
+
+.wjl_search_box .iconfont {
+  font-size: 16px;
+  color: #999;
+}
+
+.wjl_search_input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 14px;
+}
+
+.wjl_search_action {
+  font-size: 16px;
+  color: #333;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* ========== 搜索历史 ========== */
+.wjl_history_section {
+  padding: 16px 20px;
+  background: #fff;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.wjl_history_header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 15px;
+  color: #333;
+}
+
+.wjl_history_clear {
+  font-size: 16px;
+  color: #ccc;
+  cursor: pointer;
+}
+
+.wjl_history_tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.wjl_history_tag {
+  font-size: 13px;
+  color: #666;
+  background: #f5f5f5;
+  padding: 6px 14px;
+  border-radius: 16px;
+  cursor: pointer;
+}
+
+/* ========== 搜索发现 ========== */
+.wjl_discover_section {
+  padding: 20px;
+  background: #fff;
+}
+
+.wjl_section_title {
+  font-size: 18px;
+  font-weight: bold;
+  color: #1a1a1a;
+  margin-bottom: 16px;
+}
+
+.wjl_discover_tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.wjl_disc_tag {
+  font-size: 13px;
+  color: #333;
+  background: #f5f5f5;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.wjl_disc_orange {
+  color: #ff6034;
+  background: #fff5f0;
+}
+
+/* ========== 搜索结果 ========== */
+.wjl_result_section {
+  padding: 16px 20px;
+  background: #fff;
+}
+
+.wjl_result_header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.wjl_result_title {
+  font-size: 18px;
+  font-weight: bold;
+  color: #ff6034;
+}
+
+.wjl_result_hint {
+  font-size: 13px;
+  color: #999;
+}
+
+.wjl_result_list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.wjl_result_item {
+  display: flex;
+  gap: 10px;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+}
+
+.wjl_result_item:active {
+  background: #f9f9f9;
+}
+
+.wjl_result_cover {
+  width: 70px;
+  height: 95px;
+  border-radius: 6px;
+  overflow: hidden;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.wjl_result_cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.wjl_result_rank {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: #ff6034;
+  color: #fff;
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 6px 0 6px 0;
+}
+
+.wjl_result_info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.wjl_result_name {
+  font-size: 14px;
+  font-weight: bold;
+  color: #1a1a1a;
+  margin-bottom: 6px;
+}
+
+.wjl_result_tags {
+  font-size: 11px;
+  color: #999;
+}
+
+.wjl_result_empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: #999;
+  font-size: 14px;
+}

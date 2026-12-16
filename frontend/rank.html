@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!-- 姓名：吴君龙 | 学号：24001010912 | 时间：2026-12-10 | 大模型：Trae -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>腾讯动漫 - 排行榜</title>
+  <link rel="stylesheet" href="css/wujunlong.css">
+  <link rel="stylesheet" href="fonts/iconfont/iconfont.css">
+  <link rel="stylesheet" href="css/wjl_rank.css">
+</head>
+<body>
+  <!-- ========== 顶部大图背景 ========== -->
+  <div class="wjl_rank_banner">
+    <a href="index.html" class="wjl_back">‹</a>
+    <h1 class="wjl_banner_title">- 热度榜 -</h1>
+    <div class="wjl_period_tabs">
+      <span class="wjl_period_tab wjl_period_active">日榜</span>
+      <span class="wjl_period_tab">周榜</span>
+      <span class="wjl_period_tab">月榜</span>
+    </div>
+    <p class="wjl_banner_hint">《一人之下》霸占封面，每天12点更新</p>
+    <p class="wjl_banner_desc">根据昨日综合热度排序（含阅读、收藏、留存、互动量）</p>
+  </div>
+
+  <!-- ========== 主体：左分类 + 右排名 ========== -->
+  <div class="wjl_rank_body">
+    <!-- 左侧榜单分类 -->
+    <div class="wjl_rank_sidebar">
+      <div class="wjl_side_item wjl_side_active">热度榜</div>
+      <div class="wjl_side_item">畅销榜</div>
+      <div class="wjl_side_item">新作榜</div>
+      <div class="wjl_side_item">月票榜</div>
+      <div class="wjl_side_item">星推榜</div>
+      <div class="wjl_side_item">女生榜</div>
+      <div class="wjl_side_item">男生榜</div>
+      <div class="wjl_side_item">免费榜</div>
+      <div class="wjl_side_item">完结榜</div>
+    </div>
+
+    <!-- 右侧排名列表 -->
+    <div class="wjl_rank_list" id="wjl_rank_list"></div>
+  </div>
+
+  <script src="js/wujunlong.js"></script>
+  <script src="js/wjl_rank.js"></script>
+</body>
+</html>
