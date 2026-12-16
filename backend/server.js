@@ -15,8 +15,18 @@ wjl_app.use(cors()); // 课程作业：开放全部跨域
 wjl_app.use(express.json());
 wjl_app.use(express.urlencoded({ extended: true }));
 
-// 托管前端静态资源
-wjl_app.use(express.static(path.join(__dirname, '../frontend')));
+// 托管前端静态资源（启用浏览器缓存：图片/字体缓存 7 天）
+wjl_app.use(express.static(path.join(__dirname, '../frontend'), {
+  maxAge: '7d',
+  setHeaders: (res, filePath) => {
+    // 图片和字体长期缓存（强缓存）
+    if (/\.(jpg|jpeg|png|gif|webp|svg|woff2?|ttf)$/i.test(filePath)) {
+      res.setHeader('Cache-Control', 'public, max-age=604800'); // 7 天
+    } else if (/\.(css|js)$/i.test(filePath)) {
+      res.setHeader('Cache-Control', 'public, max-age=3600'); // 1 小时
+    }
+  }
+}));
 
 // 接口路由
 wjl_app.use('/api/comic', require('./routes/comic'));

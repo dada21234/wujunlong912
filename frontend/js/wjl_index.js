@@ -129,7 +129,7 @@ async function wjl_loadComics() {
       const wjl_badge = (wjl_i === 1 || wjl_i === 2) ? `<div class="wjl_comic_badge">${wjl_BADGES[wjl_i === 1 ? 0 : 1]}</div>` : '';
       wjl_card.innerHTML = `
         <div class="wjl_comic_cover" style="background:none;">
-          <img src="${wjl_coverUrl}" style="width:100%;height:100%;object-fit:cover;border-radius:10px;" alt="${wjl_comic.title}">
+          <img src="${wjl_coverUrl}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;border-radius:10px;" alt="${wjl_comic.title}">
           ${wjl_badge}
         </div>
         <div class="wjl_comic_title">${wjl_comic.title}</div>
@@ -144,7 +144,7 @@ async function wjl_loadComics() {
         wjl_h.onclick = () => { location.href = `detail.html?id=${wjl_comic.id}`; };
         wjl_h.innerHTML = `
           <div class="wjl_h_comic_cover" style="background:none;">
-            <img src="${wjl_coverUrl}" style="width:100%;height:100%;object-fit:cover;border-radius:8px;" alt="${wjl_comic.title}">
+            <img src="${wjl_coverUrl}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;border-radius:8px;" alt="${wjl_comic.title}">
           </div>
           <div class="wjl_h_comic_title">${wjl_comic.title}</div>
           <div class="wjl_h_comic_chapter">${wjl_comic.views}人在看</div>
