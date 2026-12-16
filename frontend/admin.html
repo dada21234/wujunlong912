@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<!-- 姓名：吴君龙 | 学号：24001010912 | 时间：2026-12-14 | 大模型：Trae -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>后台管理 - 腾讯动漫</title>
+  <link rel="stylesheet" href="fonts/iconfont/iconfont.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, "Microsoft YaHei", sans-serif; background: #f0f2f5; }
+
+    /* ===== 登录页 ===== */
+    .wjl_login_box { max-width: 400px; margin: 100px auto; background: #fff; border-radius: 12px; padding: 40px; box-shadow: 0 4px 16px rgba(0,0,0,0.1); }
+    .wjl_login_box h1 { text-align: center; color: #1a1a1a; margin-bottom: 30px; }
+    .wjl_login_box input { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; }
+    .wjl_login_box button { width: 100%; padding: 12px; margin-top: 16px; background: #ff6034; color: #fff; border: none; border-radius: 8px; font-size: 15px; cursor: pointer; }
+    .wjl_login_err { color: #ff4444; font-size: 13px; margin-top: 8px; text-align: center; }
+
+    /* ===== 后台主布局 ===== */
+    .wjl_admin_layout { display: none; }
+    .wjl_sidebar { width: 200px; background: #1a1a1a; height: 100vh; position: fixed; left: 0; top: 0; padding: 20px 0; }
+    .wjl_sidebar_logo { color: #ff6034; font-size: 18px; font-weight: bold; text-align: center; padding: 20px 0; border-bottom: 1px solid #333; margin-bottom: 20px; }
+    .wjl_sidebar_item { color: #999; padding: 12px 24px; cursor: pointer; font-size: 14px; }
+    .wjl_sidebar_item:hover { color: #fff; background: #333; }
+    .wjl_sidebar_item.wjl_side_active { color: #ff6034; background: #222; border-right: 3px solid #ff6034; }
+
+    .wjl_main { margin-left: 200px; padding: 20px; }
+    .wjl_topbar { background: #fff; padding: 16px 24px; border-radius: 8px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
+    .wjl_topbar h2 { font-size: 18px; color: #1a1a1a; }
+    .wjl_logout_btn { color: #ff6034; cursor: pointer; font-size: 14px; }
+
+    /* ===== 统计卡片 ===== */
+    .wjl_stat_cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+    .wjl_stat_card { background: #fff; border-radius: 8px; padding: 20px; text-align: center; }
+    .wjl_stat_card_num { font-size: 28px; font-weight: bold; color: #ff6034; }
+    .wjl_stat_card_label { font-size: 13px; color: #999; margin-top: 4px; }
+
+    /* ===== 图表容器 ===== */
+    .wjl_charts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+    .wjl_chart_box { background: #fff; border-radius: 8px; padding: 20px; }
+    .wjl_chart_box h3 { font-size: 15px; color: #1a1a1a; margin-bottom: 12px; }
+    .wjl_chart_canvas { width: 100%; height: 250px; }
+
+    /* ===== 数据表格 ===== */
+    .wjl_table_section { background: #fff; border-radius: 8px; padding: 20px; }
+    .wjl_table_header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .wjl_table_header h3 { font-size: 16px; color: #1a1a1a; }
+    .wjl_table_add_btn { background: #ff6034; color: #fff; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+    .wjl_search_input { padding: 8px 12px; border: 1px solid #ddd; border-radius: 6px; width: 200px; font-size: 13px; }
+
+    .wjl_table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .wjl_table th { background: #f5f5f5; padding: 12px 8px; text-align: left; color: #666; border-bottom: 2px solid #eee; }
+    .wjl_table td { padding: 12px 8px; border-bottom: 1px solid #f5f5f5; color: #333; }
+    .wjl_table td img { width: 40px; height: 54px; object-fit: cover; border-radius: 4px; }
+
+    .wjl_action_btn { padding: 4px 10px; border: none; border-radius: 4px; cursor: pointer; font-size: 12px; margin-right: 4px; }
+    .wjl_action_edit { background: #e6f7ff; color: #1890ff; }
+    .wjl_action_del { background: #fff1f0; color: #ff4d4f; }
+
+    .wjl_pagination { display: flex; gap: 8px; justify-content: center; margin-top: 16px; }
+    .wjl_page_btn { padding: 6px 12px; border: 1px solid #ddd; background: #fff; border-radius: 4px; cursor: pointer; font-size: 13px; }
+    .wjl_page_btn.wjl_page_active { background: #ff6034; color: #fff; border-color: #ff6034; }
+
+    /* ===== 弹窗 ===== */
+    .wjl_modal_mask { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1000; }
+    .wjl_modal { background: #fff; max-width: 500px; margin: 80px auto; border-radius: 12px; padding: 24px; }
+    .wjl_modal h3 { font-size: 17px; color: #1a1a1a; margin-bottom: 20px; }
+    .wjl_modal_row { margin-bottom: 12px; }
+    .wjl_modal_row label { display: block; font-size: 13px; color: #666; margin-bottom: 4px; }
+    .wjl_modal_row input, .wjl_modal_row select, .wjl_modal_row textarea { width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px; }
+    .wjl_modal_btns { display: flex; gap: 12px; margin-top: 20px; justify-content: flex-end; }
+    .wjl_modal_cancel { padding: 8px 20px; border: 1px solid #ddd; background: #fff; border-radius: 6px; cursor: pointer; }
+    .wjl_modal_save { padding: 8px 20px; border: none; background: #ff6034; color: #fff; border-radius: 6px; cursor: pointer; }
+
+    .wjl_tab_page { display: none; }
+    .wjl_tab_page.wjl_page_active { display: block; }
+  </style>
+</head>
+<body>
+
+  <!-- ========== 登录页 ========== -->
+  <div class="wjl_login_box" id="wjl_login_view">
+    <h1>后台管理系统</h1>
+    <input type="text" id="wjl_login_user" placeholder="用户名" value="wujunlong">
+    <input type="password" id="wjl_login_pwd" placeholder="密码" value="wjl123456">
+    <button onclick="wjl_doAdminLogin()">登录</button>
+    <div class="wjl_login_err" id="wjl_login_err"></div>
+  </div>
+
+  <!-- ========== 后台主界面 ========== -->
+  <div class="wjl_admin_layout" id="wjl_admin_view">
+    <!-- 侧边栏 -->
+    <div class="wjl_sidebar">
+      <div class="wjl_sidebar_logo">腾讯动漫</div>
+      <div class="wjl_sidebar_item wjl_side_active" data-page="dashboard" onclick="wjl_switchPage('dashboard')">📊 仪表盘</div>
+      <div class="wjl_sidebar_item" data-page="comic" onclick="wjl_switchPage('comic')">📖 漫画管理</div>
+      <div class="wjl_sidebar_item" data-page="category" onclick="wjl_switchPage('category')">🏷️ 分类管理</div>
+      <div class="wjl_sidebar_item" data-page="user" onclick="wjl_switchPage('user')">👤 用户管理</div>
+      <div class="wjl_sidebar_item" data-page="comment" onclick="wjl_switchPage('comment')">💬 评论管理</div>
+    </div>
+
+    <!-- 主内容区 -->
+    <div class="wjl_main">
+      <div class="wjl_topbar">
+        <h2 id="wjl_page_title">仪表盘</h2>
+        <span class="wjl_logout_btn" onclick="wjl_logout()">退出登录</span>
+      </div>
+
+      <!-- ====== 仪表盘页 ====== -->
+      <div class="wjl_tab_page wjl_page_active" id="wjl_page_dashboard">
+        <div class="wjl_stat_cards">
+          <div class="wjl_stat_card"><div class="wjl_stat_card_num" id="wjl_stat_comics">-</div><div class="wjl_stat_card_label">漫画总数</div></div>
+          <div class="wjl_stat_card"><div class="wjl_stat_card_num" id="wjl_stat_users">-</div><div class="wjl_stat_card_label">用户总数</div></div>
+          <div class="wjl_stat_card"><div class="wjl_stat_card_num" id="wjl_stat_comments">-</div><div class="wjl_stat_card_label">评论总数</div></div>
+          <div class="wjl_stat_card"><div class="wjl_stat_card_num" id="wjl_stat_shelf">-</div><div class="wjl_stat_card_label">书架总数</div></div>
+        </div>
+        <div class="wjl_charts">
+          <div class="wjl_chart_box">
+            <h3>分类统计</h3>
+            <canvas class="wjl_chart_canvas" id="wjl_chart_category"></canvas>
+          </div>
+          <div class="wjl_chart_box">
+            <h3>阅读量 Top 5</h3>
+            <canvas class="wjl_chart_canvas" id="wjl_chart_top"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====== 漫画管理页 ====== -->
+      <div class="wjl_tab_page" id="wjl_page_comic">
+        <div class="wjl_table_section">
+          <div class="wjl_table_header">
+            <input class="wjl_search_input" id="wjl_comic_kw" placeholder="搜索漫画标题..." onkeydown="if(event.key==='Enter') wjl_loadComic(1)">
+            <button class="wjl_table_add_btn" onclick="wjl_openComicModal()">+ 新增漫画</button>
+          </div>
+          <table class="wjl_table">
+            <thead><tr><th>ID</th><th>封面</th><th>标题</th><th>作者</th><th>分类</th><th>评分</th><th>状态</th><th>操作</th></tr></thead>
+            <tbody id="wjl_comic_tbody"></tbody>
+          </table>
+          <div class="wjl_pagination" id="wjl_comic_pagination"></div>
+        </div>
+      </div>
+
+      <!-- ====== 分类管理页 ====== -->
+      <div class="wjl_tab_page" id="wjl_page_category">
+        <div class="wjl_table_section">
+          <div class="wjl_table_header">
+            <h3>分类列表</h3>
+            <button class="wjl_table_add_btn" onclick="wjl_openCategoryModal()">+ 新增分类</button>
+          </div>
+          <table class="wjl_table">
+            <thead><tr><th>ID</th><th>分类名</th><th>排序</th><th>操作</th></tr></thead>
+            <tbody id="wjl_category_tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ====== 用户管理页 ====== -->
+      <div class="wjl_tab_page" id="wjl_page_user">
+        <div class="wjl_table_section">
+          <div class="wjl_table_header">
+            <input class="wjl_search_input" id="wjl_user_kw" placeholder="搜索用户名/昵称..." onkeydown="if(event.key==='Enter') wjl_loadUser(1)">
+          </div>
+          <table class="wjl_table">
+            <thead><tr><th>ID</th><th>用户名</th><th>昵称</th><th>手机号</th><th>VIP</th><th>注册时间</th><th>操作</th></tr></thead>
+            <tbody id="wjl_user_tbody"></tbody>
+          </table>
+          <div class="wjl_pagination" id="wjl_user_pagination"></div>
+        </div>
+      </div>
+
+      <!-- ====== 评论管理页 ====== -->
+      <div class="wjl_tab_page" id="wjl_page_comment">
+        <div class="wjl_table_section">
+          <div class="wjl_table_header">
+            <h3>评论列表</h3>
+          </div>
+          <table class="wjl_table">
+            <thead><tr><th>ID</th><th>漫画</th><th>用户</th><th>评论内容</th><th>时间</th><th>操作</th></tr></thead>
+            <tbody id="wjl_comment_tbody"></tbody>
+          </table>
+          <div class="wjl_pagination" id="wjl_comment_pagination"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 新增/编辑漫画弹窗 ========== -->
+  <div class="wjl_modal_mask" id="wjl_comic_modal">
+    <div class="wjl_modal">
+      <h3 id="wjl_comic_modal_title">新增漫画</h3>
+      <input type="hidden" id="wjl_comic_edit_id">
+      <div class="wjl_modal_row"><label>标题</label><input id="wjl_m_title"></div>
+      <div class="wjl_modal_row"><label>作者</label><input id="wjl_m_author"></div>
+      <div class="wjl_modal_row"><label>分类</label><select id="wjl_m_category"></select></div>
+      <div class="wjl_modal_row"><label>状态</label><select id="wjl_m_status"><option value="1">连载中</option><option value="2">已完结</option></select></div>
+      <div class="wjl_modal_row"><label>评分</label><input id="wjl_m_score" type="number" step="0.1" max="10" min="0"></div>
+      <div class="wjl_modal_row"><label>封面图路径</label><input id="wjl_m_cover" placeholder="/images/xxx.jpg"></div>
+      <div class="wjl_modal_row"><label>简介</label><textarea id="wjl_m_desc" rows="3"></textarea></div>
+      <div class="wjl_modal_btns">
+        <button class="wjl_modal_cancel" onclick="wjl_closeModal('wjl_comic_modal')">取消</button>
+        <button class="wjl_modal_save" onclick="wjl_saveComic()">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 新增/编辑分类弹窗 ========== -->
+  <div class="wjl_modal_mask" id="wjl_category_modal">
+    <div class="wjl_modal">
+      <h3>新增分类</h3>
+      <input type="hidden" id="wjl_category_edit_id">
+      <div class="wjl_modal_row"><label>分类名</label><input id="wjl_c_name"></div>
+      <div class="wjl_modal_row"><label>排序</label><input id="wjl_c_sort" type="number" value="0"></div>
+      <div class="wjl_modal_btns">
+        <button class="wjl_modal_cancel" onclick="wjl_closeModal('wjl_category_modal')">取消</button>
+        <button class="wjl_modal_save" onclick="wjl_saveCategory()">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/wujunlong.js"></script>
+  <script src="js/wjl_admin.js"></script>
+</body>
+</html>
