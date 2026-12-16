@@ -3,10 +3,10 @@
 
 // 漫画封面图片映射
 const wjl_COVER_IMAGES = {
-  1: '/images/douluo.jpg', 2: '/images/huyao.jpg', 3: '/images/yiren.jpg',
-  4: '/images/modao.jpg', 5: '/images/kuaige.jpg', 6: '/images/shixiong.jpg',
-  7: '/images/lingjian.jpg', 8: '/images/wangpai.jpg', 9: '/images/qijing.jpg',
-  10: '/images/yaoshen.jpg'
+  1: 'images/douluo.jpg', 2: 'images/huyao.jpg', 3: 'images/yiren.jpg',
+  4: 'images/modao.jpg', 5: 'images/kuaige.jpg', 6: 'images/shixiong.jpg',
+  7: 'images/lingjian.jpg', 8: 'images/wangpai.jpg', 9: 'images/qijing.jpg',
+  10: 'images/yaoshen.jpg'
 };
 
 // 从 URL 获取漫画 id
@@ -19,7 +19,7 @@ async function wjl_loadDetail() {
     const wjl_comic = wjl_res.data;
 
     // 顶部封面背景
-    const wjl_cover = wjl_COVER_IMAGES[wjl_comic.id] || '/images/douluo.jpg';
+    const wjl_cover = wjl_COVER_IMAGES[wjl_comic.id] || 'images/douluo.jpg';
     document.getElementById('wjl_cover_banner').style.backgroundImage = `url('${wjl_cover}')`;
 
     // 标题
@@ -50,7 +50,7 @@ async function wjl_loadDetail() {
 // ========== 渲染章节列表（模拟数据） ==========
 function wjl_renderChapters(wjl_comic) {
   const wjl_grid = document.getElementById('wjl_chapter_grid');
-  const wjl_cover = wjl_COVER_IMAGES[wjl_comic.id] || '/images/douluo.jpg';
+  const wjl_cover = wjl_COVER_IMAGES[wjl_comic.id] || 'images/douluo.jpg';
 
   // 模拟 6 个章节
   for (let i = 1; i <= 6; i++) {

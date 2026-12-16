@@ -1,9 +1,19 @@
 /* 姓名：吴君龙 | 学号：24001010912 | 时间：2026-12-16 | 大模型：DeepSeek-V4.1-Flash-1214 */
 /* 公共 JS：API 请求封装 + 登录状态管理 + 离线演示数据兜底 */
 
-// 自动适配当前访问地址（协议+域名+端口），无论 localhost / 局域网IP / 部署域名都能用
-const wjl_BASE_ORIGIN = window.location.origin; // 例如 http://localhost:8912 或 http://192.168.1.5:8912
-const wjl_BASE_URL = wjl_BASE_ORIGIN + '/api';
+// 自动适配当前访问地址（协议+域名+端口），localhost / 局域网IP 访问时可直接请求同源后端；
+// GitHub Pages 等纯静态托管（子路径部署）无法提供 /api，仍指向 localhost（请求失败后走离线演示数据兜底）
+const wjl_isStaticHost = location.protocol === 'file:' || /\.github\.io$/i.test(location.hostname);
+const wjl_BASE_URL = wjl_isStaticHost ? 'http://localhost:8912/api' : location.origin + '/api';
+
+/**
+ * 图片路径统一为相对路径（去掉开头的 /），
+ * 保证在 localhost 根路径和 GitHub Pages 子路径 /wujunlong912/frontend/ 下都能显示
+ */
+function wjl_imgUrl(path) {
+  if (!path) return 'images/douluo.jpg';
+  return String(path).replace(/^\/+/, '');
+}
 
 // ========== 本地演示数据（GitHub Pages 等无后端环境时兜底，数据与数据库初始数据一致） ==========
 const wjl_OFFLINE_COMICS = [
