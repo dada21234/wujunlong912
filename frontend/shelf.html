@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<!-- 姓名：吴君龙 | 学号：24001010912 | 时间：2026-12-10 | 大模型：Trae -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>腾讯动漫 - 书架</title>
+  <link rel="stylesheet" href="css/wujunlong.css">
+  <link rel="stylesheet" href="fonts/iconfont/iconfont.css">
+  <link rel="stylesheet" href="css/wjl_shelf.css">
+</head>
+<body>
+  <!-- ========== 顶部分类 tab ========== -->
+  <nav class="wjl_shelf_tab">
+    <span class="wjl_shelf_tab_item wjl_shelf_tab_active">漫画</span>
+    <span class="wjl_shelf_tab_item">漫剧</span>
+    <span class="wjl_shelf_tab_item">穿书互动</span>
+  </nav>
+
+  <!-- ========== 切换栏 ========== -->
+  <div class="wjl_shelf_switch">
+    <span class="wjl_shelf_switch_item wjl_shelf_switch_active">最近收藏</span>
+    <span class="wjl_shelf_switch_item">最近在看</span>
+    <span class="wjl_shelf_remind">更新提醒 <label class="wjl_switch"><input type="checkbox"><span class="wjl_slider"></span></label></span>
+  </div>
+
+  <!-- ========== 筛选标签 ========== -->
+  <div class="wjl_shelf_filters">
+    <span class="wjl_filter_tag">更新13</span>
+    <span class="wjl_filter_tag">在看40</span>
+    <span class="wjl_filter_tag">超级喜欢5</span>
+    <span class="wjl_filter_tag">未看</span>
+    <span class="wjl_filter_tag wjl_filter_sort">筛选 ⚲</span>
+  </div>
+
+  <!-- ========== 书架列表 ========== -->
+  <div class="wjl_shelf_grid" id="wjl_shelf_grid"></div>
+
+  <!-- ========== 空状态 ========== -->
+  <div class="wjl_shelf_empty" id="wjl_shelf_empty" style="display:none;">
+    <div class="wjl_empty_icon">📚</div>
+    <p>书架空空如也</p>
+    <p class="wjl_empty_hint">去发现喜欢的漫画吧</p>
+    <a href="list.html" class="wjl_empty_btn">去逛逛</a>
+  </div>
+
+  <!-- ========== 底部 Tab ========== -->
+  <nav class="wjl_tabbar">
+    <a href="index.html" class="wjl_tabbar_item">
+      <span class="wjl_tabbar_icon"><i class="iconfont icon-shouye"></i></span>
+      <span>推荐</span>
+    </a>
+    <a href="vip.html" class="wjl_tabbar_item">
+      <span class="wjl_tabbar_icon"><i class="iconfont icon-VIPzhuanqu"></i></span>
+      <span>V会员</span>
+    </a>
+    <a href="shelf.html" class="wjl_tabbar_item wjl_tabbar_active">
+      <span class="wjl_tabbar_icon"><i class="iconfont icon-jiarushujia_01"></i></span>
+      <span>书架</span>
+    </a>
+    <a href="profile.html" class="wjl_tabbar_item">
+      <span class="wjl_tabbar_icon"><i class="iconfont icon-wode"></i></span>
+      <span>我的</span>
+    </a>
+  </nav>
+
+  <script src="js/wujunlong.js"></script>
+  <script src="js/wjl_shelf.js"></script>
+</body>
+</html>

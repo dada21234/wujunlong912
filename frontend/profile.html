@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<!-- 姓名：吴君龙 | 学号：24001010912 | 时间：2026-12-10 | 大模型：Trae -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>腾讯动漫 - 个人中心</title>
+  <link rel="stylesheet" href="css/wujunlong.css">
+  <link rel="stylesheet" href="fonts/iconfont/iconfont.css">
+  <link rel="stylesheet" href="css/wjl_profile.css">
+</head>
+<body>
+  <!-- ========== 顶部渐变背景 + 用户信息 ========== -->
+  <div class="wjl_profile_header">
+    <div class="wjl_checkin">
+      <span class="wjl_checkin_icon">🪙</span>
+      <span>签到</span>
+    </div>
+
+    <div class="wjl_user_card" id="wjl_user_card">
+      <div class="wjl_user_avatar" id="wjl_user_avatar">👤</div>
+      <div class="wjl_user_info">
+        <div class="wjl_user_name" id="wjl_user_name">未登录</div>
+        <div class="wjl_user_badges">
+          <span class="wjl_badge wjl_badge_lv">Lv.1 新人</span>
+          <span class="wjl_badge wjl_badge_vip">铁粉</span>
+        </div>
+      </div>
+      <span class="wjl_edit_btn" id="wjl_edit_btn">更换装扮</span>
+    </div>
+
+    <!-- 未登录时显示登录按钮 -->
+    <div class="wjl_login_prompt" id="wjl_login_prompt" style="display:none;">
+      <a href="login.html" class="wjl_login_btn">立即登录</a>
+    </div>
+
+    <!-- 限时特惠横幅 -->
+    <div class="wjl_vip_banner">
+      <span>限时特惠！最低6折开通会员领取115元礼包！</span>
+      <a href="vip.html" class="wjl_vip_link">去开通 ›</a>
+    </div>
+  </div>
+
+  <!-- ========== 我的账户栏 ========== -->
+  <div class="wjl_account_bar">
+    <div class="wjl_account_item">
+      <div class="wjl_account_icon">💳</div>
+      <span>我的账户</span>
+    </div>
+    <div class="wjl_account_item">
+      <div class="wjl_account_num">0</div>
+      <span>点券</span>
+    </div>
+    <div class="wjl_account_item">
+      <div class="wjl_account_num">0</div>
+      <span>阅点</span>
+    </div>
+    <div class="wjl_account_item">
+      <div class="wjl_account_num">0</div>
+      <span>阅读券</span>
+    </div>
+    <div class="wjl_account_item">
+      <div class="wjl_account_icon">💬</div>
+      <span>我的消息</span>
+    </div>
+  </div>
+
+  <!-- ========== 历史记录 ========== -->
+  <div class="wjl_history_section">
+    <div class="wjl_history_header">
+      <span class="wjl_history_title">历史记录</span>
+      <span class="wjl_history_more">更多 ›</span>
+    </div>
+    <div class="wjl_history_list" id="wjl_history_list"></div>
+  </div>
+
+  <!-- ========== 功能入口 ========== -->
+  <div class="wjl_menu_section">
+    <div class="wjl_menu_item" onclick="location.href='shelf.html'">
+      <span class="wjl_menu_icon">📚</span>
+      <span>我的书架</span>
+    </div>
+    <div class="wjl_menu_item" onclick="location.href='vip.html'">
+      <span class="wjl_menu_icon">👑</span>
+      <span>V会员</span>
+    </div>
+    <div class="wjl_menu_item" onclick="location.href='rank.html'">
+      <span class="wjl_menu_icon">🏆</span>
+      <span>排行榜</span>
+    </div>
+    <div class="wjl_menu_item" onclick="wjl_doLogout()">
+      <span class="wjl_menu_icon">🚪</span>
+      <span>退出登录</span>
+    </div>
+  </div>
+
+  <!-- ========== 底部 Tab ========== -->
+  <nav class="wjl_tabbar">
+    <a href="index.html" class="wjl_tabbar_item">
+      <span class="wjl_tabbar_icon"><i class="iconfont icon-shouye"></i></span>
+      <span>推荐</span>
+    </a>
+    <a href="vip.html" class="wjl_tabbar_item">
+      <span class="wjl_tabbar_icon"><i class="iconfont icon-VIPzhuanqu"></i></span>
+      <span>V会员</span>
+    </a>
+    <a href="shelf.html" class="wjl_tabbar_item">
+      <span class="wjl_tabbar_icon"><i class="iconfont icon-jiarushujia_01"></i></span>
+      <span>书架</span>
+    </a>
+    <a href="profile.html" class="wjl_tabbar_item wjl_tabbar_active">
+      <span class="wjl_tabbar_icon"><i class="iconfont icon-wode"></i></span>
+      <span>我的</span>
+    </a>
+  </nav>
+
+  <script src="js/wujunlong.js"></script>
+  <script src="js/wjl_profile.js"></script>
+</body>
+</html>
