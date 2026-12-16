@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<!-- 姓名：吴君龙 | 学号：24001010912 | 时间：2026-12-10 | 大模型：Trae -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>腾讯动漫 - 首页</title>
+  <link rel="stylesheet" href="css/wujunlong.css">
+  <link rel="stylesheet" href="fonts/iconfont/iconfont.css">
+  <link rel="stylesheet" href="css/wjl_index.css">
+</head>
+<body>
+  <!-- ========== 顶部导航 tab ========== -->
+  <nav class="wjl_topnav">
+    <span class="wjl_topnav_item wjl_topnav_sm">发现</span>
+    <span class="wjl_topnav_item wjl_topnav_active">精选</span>
+    <span class="wjl_topnav_item wjl_topnav_sm">更新</span>
+    <span class="wjl_topnav_item wjl_topnav_sm">女生</span>
+    <span class="wjl_topnav_item wjl_topnav_sm">新作</span>
+    <span class="wjl_topnav_item wjl_topnav_sm">免费</span>
+    <span class="wjl_topnav_item wjl_topnav_sm">互动</span>
+    <span class="wjl_topnav_item wjl_topnav_menu">☰</span>
+  </nav>
+
+  <!-- ========== 搜索栏 + 右侧图标 ========== -->
+  <div class="wjl_search_bar">
+    <div class="wjl_search_box" onclick="wjl_focusSearch()">
+      <span class="wjl_search_icon">🔍</span>
+      <input type="text" id="wjl_search_input" class="wjl_search_input" placeholder="斗破苍穹">
+    </div>
+    <div class="wjl_search_icon_btn">
+      <span class="wjl_search_icon_img">🎮</span>
+      <span class="wjl_search_icon_label">游戏</span>
+    </div>
+    <div class="wjl_search_icon_btn">
+      <span class="wjl_search_icon_img">🎁</span>
+      <span class="wjl_search_icon_label">抽赏</span>
+    </div>
+  </div>
+
+  <!-- ========== 轮播 Banner ========== -->
+  <div class="wjl_banner" id="wjl_banner">
+    <div class="wjl_banner_track" id="wjl_banner_track">
+      <div class="wjl_banner_slide" style="background-image:url('images/modao.jpg');background-size:cover;background-position:center;">
+        <div class="wjl_banner_text">
+          <h2>魔道祖师</h2>
+          <p>墨香铜臭 · 高分古风</p>
+        </div>
+      </div>
+      <div class="wjl_banner_slide" style="background-image:url('images/douluo.jpg');background-size:cover;background-position:center;">
+        <div class="wjl_banner_text">
+          <h2>斗罗大陆</h2>
+          <p>唐家三少 · 经典玄幻</p>
+        </div>
+      </div>
+      <div class="wjl_banner_slide" style="background-image:url('images/yiren.jpg');background-size:cover;background-position:center;">
+        <div class="wjl_banner_text">
+          <h2>一人之下</h2>
+          <p>米二 · 都市异人</p>
+        </div>
+      </div>
+    </div>
+    <div class="wjl_banner_dots" id="wjl_banner_dots"></div>
+  </div>
+
+  <!-- ========== 功能宫格 ========== -->
+  <div class="wjl_grid">
+    <a href="rank.html" class="wjl_grid_item">
+      <div class="wjl_grid_icon"><i class="iconfont icon-paihangbang"></i></div>
+      <span>排行</span>
+    </a>
+    <a href="list.html" class="wjl_grid_item">
+      <div class="wjl_grid_icon"><i class="iconfont icon-icon"></i></div>
+      <span>分类</span>
+    </a>
+    <a href="list.html?status=2" class="wjl_grid_item">
+      <div class="wjl_grid_icon"><i class="iconfont icon-yuedujilu"></i></div>
+      <span>完结</span>
+    </a>
+    <a href="shelf.html" class="wjl_grid_item">
+      <div class="wjl_grid_icon"><i class="iconfont icon-jiarushujia_01"></i></div>
+      <span>签到</span>
+    </a>
+    <a href="vip.html" class="wjl_grid_item">
+      <div class="wjl_grid_icon"><i class="iconfont icon-dingyue"></i></div>
+      <span>活动</span>
+    </a>
+    <a href="vip.html" class="wjl_grid_item">
+      <div class="wjl_grid_icon"><i class="iconfont icon-qianbao"></i></div>
+      <span>福利</span>
+    </a>
+  </div>
+
+  <!-- ========== 最近在看 ========== -->
+  <div class="wjl_section">
+    <div class="wjl_section_header">
+      <h3 class="wjl_section_title">最近在看</h3>
+      <span class="wjl_section_more" style="writing-mode:vertical-lr;">最近在看 ›</span>
+    </div>
+    <div class="wjl_horizontal_list" id="wjl_recent_list"></div>
+  </div>
+
+  <!-- ========== 推荐漫画 ========== -->
+  <div class="wjl_section">
+    <h3 class="wjl_section_title">精品 · 企鹅娘打滚推荐</h3>
+    <div class="wjl_comic_grid" id="wjl_comic_grid"></div>
+  </div>
+
+  <!-- ========== 底部 Tab ========== -->
+  <nav class="wjl_tabbar">
+    <a href="index.html" class="wjl_tabbar_item wjl_tabbar_active">
+      <span class="wjl_tabbar_icon"><i class="iconfont icon-shouye"></i></span>
+      <span>推荐</span>
+    </a>
+    <a href="vip.html" class="wjl_tabbar_item">
+      <span class="wjl_tabbar_icon"><i class="iconfont icon-VIPzhuanqu"></i></span>
+      <span>V会员</span>
+    </a>
+    <a href="shelf.html" class="wjl_tabbar_item">
+      <span class="wjl_tabbar_icon"><i class="iconfont icon-jiarushujia_01"></i></span>
+      <span>书架</span>
+    </a>
+    <a href="profile.html" class="wjl_tabbar_item">
+      <span class="wjl_tabbar_icon"><i class="iconfont icon-wode"></i></span>
+      <span>我的</span>
+    </a>
+  </nav>
+
+  <!-- 页脚 -->
+  <footer class="wjl_footer">腾讯动漫 © 2026 | 吴君龙 24001010912</footer>
+
+  <script src="js/wujunlong.js"></script>
+  <script src="js/wjl_cover.js"></script>
+  <script src="js/wjl_index.js"></script>
+</body>
+</html>
