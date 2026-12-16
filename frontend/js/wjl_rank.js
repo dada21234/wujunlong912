@@ -3,10 +3,10 @@
 
 // 漫画封面图片映射
 const wjl_COVER_IMAGES = {
-  1: 'images/douluo.jpg', 2: 'images/huyao.jpg', 3: 'images/yiren.jpg',
-  4: 'images/modao.jpg', 5: 'images/kuaige.jpg', 6: 'images/shixiong.jpg',
-  7: 'images/lingjian.jpg', 8: 'images/wangpai.jpg', 9: 'images/qijing.jpg',
-  10: 'images/yaoshen.jpg'
+  1: '/images/douluo.jpg', 2: '/images/huyao.jpg', 3: '/images/yiren.jpg',
+  4: '/images/modao.jpg', 5: '/images/kuaige.jpg', 6: '/images/shixiong.jpg',
+  7: '/images/lingjian.jpg', 8: '/images/wangpai.jpg', 9: '/images/qijing.jpg',
+  10: '/images/yaoshen.jpg'
 };
 
 // ========== 加载排行榜 ==========
@@ -19,7 +19,7 @@ async function wjl_loadRank() {
 
     wjl_list.forEach((wjl_comic, wjl_i) => {
       const wjl_rank = wjl_i + 1;
-      const wjl_cover = wjl_COVER_IMAGES[wjl_comic.id] || 'images/douluo.jpg';
+      const wjl_cover = wjl_COVER_IMAGES[wjl_comic.id] || '/images/douluo.jpg';
       const wjl_heat = Math.floor(wjl_comic.views / 100);
 
       const wjl_item = document.createElement('div');
