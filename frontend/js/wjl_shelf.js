@@ -36,7 +36,10 @@ async function wjl_loadShelf() {
     wjl_list.forEach((wjl_item) => {
       // 接口返回字段：comic_id / title / cover / chapter_count / last_chapter
       const wjl_comicId = wjl_item.comic_id || wjl_item.id;
-      const wjl_cover = wjl_item.cover || (wjl_COVER_IMAGES[wjl_comicId] || 'images/douluo.jpg');
+      // cover 可能是 "/images/xxx.jpg"（数据库）或 "images/xxx.jpg"（本地映射），统一用基础路径拼接
+      let wjl_cover = wjl_item.cover || wjl_COVER_IMAGES[wjl_comicId] || 'images/douluo.jpg';
+      // 去掉开头的 "/"，拼接成相对路径，避免绝对路径在 file:// 或子路径下失效
+      wjl_cover = wjl_BASE_URL.replace(/\/$/, '') + '/' + wjl_cover.replace(/^\//, '');
       const wjl_badge = wjl_item.last_chapter ? `<div class="wjl_shelf_badge">${wjl_item.last_chapter}话</div>` : '';
 
       const wjl_div = document.createElement('div');
@@ -44,12 +47,12 @@ async function wjl_loadShelf() {
       wjl_div.onclick = () => { location.href = `detail.html?id=${wjl_comicId}`; };
       wjl_div.innerHTML = `
         <div class="wjl_shelf_cover">
-          <img src="${wjl_cover}" alt="${wjl_item.title}">
+          <img src="${wjl_cover}" alt="${wjl_item.title}" loading="lazy">
           ${wjl_badge}
           <div class="wjl_shelf_remove" title="取消收藏">×</div>
         </div>
         <div class="wjl_shelf_title">${wjl_item.title}</div>
-        <div class="wjl_shelf_progress">${wjl_item.chapter_count || 0}话/${wjl_item.views || 0}人看过</div>
+        <div class="wjl_progress">${wjl_item.chapter_count || 0}话/${wjl_item.views || 0}人看过</div>
       `;
       // 绑定"取消收藏"（阻止冒泡，避免触发跳转详情页）
       const wjl_removeBtn = wjl_div.querySelector('.wjl_shelf_remove');
