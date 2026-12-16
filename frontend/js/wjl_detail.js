@@ -151,16 +151,26 @@ async function wjl_addShelf() {
   alert(wjl_res.code === 0 ? '已加入书架' : wjl_res.msg);
 }
 
-// ========== 加载 AI 智能推荐 ==========
+// ========== 加载 AI 智能推荐（异步，不阻塞页面）==========
 async function wjl_loadAI() {
-  const wjl_res = await wjl_fetch(`/ai/recommend?comic_id=${wjl_comicId}`);
-  if (wjl_res.code === 0) {
-    document.getElementById('wjl_ai_text').textContent = wjl_res.data.ai_comment;
-    document.getElementById('wjl_ai_tag').textContent = wjl_res.data.tag;
+  const wjl_textEl = document.getElementById('wjl_ai_text');
+  const wjl_tagEl = document.getElementById('wjl_ai_tag');
+  // 先显示"思考中"占位，避免空白造成"卡住"错觉
+  if (wjl_textEl) wjl_textEl.textContent = '小漫正在思考中…';
+  if (wjl_tagEl) wjl_tagEl.textContent = 'AI 生成中';
+  try {
+    const wjl_res = await wjl_fetch(`/ai/recommend?comic_id=${wjl_comicId}`);
+    if (wjl_res.code === 0) {
+      if (wjl_textEl) wjl_textEl.textContent = wjl_res.data.ai_comment;
+      if (wjl_tagEl) wjl_tagEl.textContent = wjl_res.data.tag;
+    }
+  } catch (wjl_err) {
+    if (wjl_textEl) wjl_textEl.textContent = '推荐加载失败，稍后再试～';
   }
 }
 
 // ========== 初始化 ==========
 wjl_loadDetail();
 wjl_loadComments();
-wjl_loadAI();
+// 延迟 300ms 再请求 AI，让页面主体先渲染出来，观感更流畅
+setTimeout(wjl_loadAI, 300);
