@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<!-- 姓名：吴君龙 | 学号：24001010912 | 时间：2026-12-10 | 大模型：Trae -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>腾讯动漫 - 分类</title>
+  <link rel="stylesheet" href="css/wujunlong.css">
+  <link rel="stylesheet" href="fonts/iconfont/iconfont.css">
+  <link rel="stylesheet" href="css/wjl_list.css">
+</head>
+<body>
+  <!-- ========== 顶部导航 ========== -->
+  <nav class="wjl_topbar">
+    <a href="index.html" class="wjl_back">‹</a>
+    <span class="wjl_topbar_title">分类</span>
+    <a href="search.html" class="wjl_search_btn"><i class="iconfont icon-sousuo"></i></a>
+  </nav>
+
+  <!-- ========== 分类网格 tab（多行） ========== -->
+  <div class="wjl_cat_grid" id="wjl_cat_grid">
+    <span class="wjl_cat_item wjl_cat_active" data-id="">全部</span>
+  </div>
+
+  <!-- ========== 排序栏 ========== -->
+  <div class="wjl_sort_bar">
+    <span class="wjl_sort_item wjl_sort_active" data-sort="views">最热</span>
+    <span class="wjl_sort_item" data-sort="new">最新</span>
+    <span class="wjl_sort_item" data-sort="score">口碑</span>
+    <span class="wjl_sort_expand">展开 ▼</span>
+  </div>
+
+  <!-- ========== 子标签栏 ========== -->
+  <div class="wjl_subtag_bar" id="wjl_subtag_bar">
+    <span class="wjl_subtag">权谋</span>
+    <span class="wjl_subtag">宫斗</span>
+    <span class="wjl_subtag">娱乐圈</span>
+    <span class="wjl_subtag">性转</span>
+    <span class="wjl_subtag">古风</span>
+    <span class="wjl_subtag">大女</span>
+  </div>
+
+  <!-- ========== 漫画封面 Grid ========== -->
+  <div class="wjl_comic_grid" id="wjl_comic_grid"></div>
+
+  <!-- ========== 加载更多 ========== -->
+  <div class="wjl_load_more" id="wjl_load_more">上拉加载更多</div>
+
+  <!-- 页脚 -->
+  <footer class="wjl_footer">腾讯动漫 © 2026 | 吴君龙 24001010912</footer>
+
+  <script src="js/wujunlong.js"></script>
+  <script src="js/wjl_list.js"></script>
+</body>
+</html>

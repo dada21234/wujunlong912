@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<!-- 姓名：吴君龙 | 学号：24001010912 | 时间：2026-12-10 | 大模型：Trae -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>腾讯动漫 - V会员</title>
+  <link rel="stylesheet" href="css/wujunlong.css">
+  <link rel="stylesheet" href="fonts/iconfont/iconfont.css">
+  <link rel="stylesheet" href="css/wjl_vip.css">
+</head>
+<body>
+  <!-- ========== 顶部深色背景 ========== -->
+  <div class="wjl_vip_header">
+    <h1 class="wjl_vip_title">会员专区</h1>
+    <div class="wjl_save_tag">💰 累计已省714元</div>
+  </div>
+
+  <!-- ========== 用户信息卡片 ========== -->
+  <div class="wjl_vip_user_card">
+    <div class="wjl_vip_avatar">👤</div>
+    <div class="wjl_vip_user_info">
+      <div class="wjl_vip_name" id="wjl_vip_username">未登录 <span class="wjl_v_tag">V</span></div>
+      <div class="wjl_vip_status">V会员已过期，续费继续享受会员权益 ></div>
+    </div>
+  </div>
+
+  <!-- ========== 套餐选择 ========== -->
+  <div class="wjl_plan_section">
+    <div class="wjl_plan_card" data-plan="monthly">
+      <div class="wjl_plan_discount">限时5折！</div>
+      <div class="wjl_plan_name">连续包月</div>
+      <div class="wjl_plan_price"><span class="wjl_yen">¥</span>12</div>
+      <div class="wjl_plan_origin">¥25</div>
+      <div class="wjl_plan_tip">低至0.38元/天</div>
+    </div>
+    <div class="wjl_plan_card wjl_plan_selected" data-plan="quarterly">
+      <div class="wjl_plan_discount">首季6折！</div>
+      <div class="wjl_plan_name">连续包季</div>
+      <div class="wjl_plan_price"><span class="wjl_yen">¥</span>45</div>
+      <div class="wjl_plan_origin">¥75</div>
+    </div>
+    <div class="wjl_plan_card" data-plan="yearly">
+      <div class="wjl_plan_discount">限时6折！</div>
+      <div class="wjl_plan_name">12个月</div>
+      <div class="wjl_plan_price"><span class="wjl_yen">¥</span>188</div>
+      <div class="wjl_plan_origin">¥300</div>
+    </div>
+  </div>
+
+  <!-- ========== 开通礼包 ========== -->
+  <div class="wjl_gift_section">
+    <div class="wjl_gift_header">
+      <span class="wjl_gift_icon">👑</span>
+      <span class="wjl_gift_title">开通礼包</span>
+      <span class="wjl_gift_value">价值13元 开通即回本</span>
+    </div>
+    <div class="wjl_gift_list">
+      <div class="wjl_gift_item">
+        <div class="wjl_gift_cover">📖</div>
+        <div class="wjl_gift_desc">免费解锁任意<br>8个付费章节</div>
+      </div>
+      <div class="wjl_gift_item">
+        <div class="wjl_gift_cover">🪙</div>
+        <div class="wjl_gift_desc">400阅点</div>
+      </div>
+      <div class="wjl_gift_item">
+        <div class="wjl_gift_cover">🎫</div>
+        <div class="wjl_gift_desc">8月票碎片</div>
+      </div>
+      <div class="wjl_gift_item">
+        <div class="wjl_gift_cover">💎</div>
+        <div class="wjl_gift_desc">1星愿券</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 支付按钮 ========== -->
+  <button class="wjl_pay_btn" onclick="wjl_pay()">确认协议并支付</button>
+  <div class="wjl_agreement">
+    <input type="checkbox" id="wjl_agree">
+    <label for="wjl_agree">阅读并同意《V会员订阅服务条款》</label>
+  </div>
+
+  <!-- ========== 最近在看 ========== -->
+  <div class="wjl_recent_section">
+    <h2 class="wjl_recent_title">你最近在看的作品，开通会员省超多！</h2>
+    <div class="wjl_recent_list" id="wjl_recent_list"></div>
+  </div>
+
+  <!-- ========== V会员特权 ========== -->
+  <div class="wjl_privilege_section">
+    <h2 class="wjl_privilege_title">— V会员特权 —</h2>
+    <div class="wjl_privilege_list">
+      <div class="wjl_privilege_item">
+        <div class="wjl_privilege_badge">价值13元</div>
+        <div class="wjl_privilege_icon">🎁</div>
+        <div class="wjl_privilege_name">开通礼包</div>
+      </div>
+      <div class="wjl_privilege_item">
+        <div class="wjl_privilege_badge">每日60阅点</div>
+        <div class="wjl_privilege_icon">📦</div>
+        <div class="wjl_privilege_name">每日礼包</div>
+      </div>
+      <div class="wjl_privilege_item">
+        <div class="wjl_privilege_icon">⚡</div>
+        <div class="wjl_privilege_name">漫画抢先看</div>
+      </div>
+      <div class="wjl_privilege_item">
+        <div class="wjl_privilege_icon">🏷️</div>
+        <div class="wjl_privilege_name">5折购券</div>
+      </div>
+      <div class="wjl_privilege_item">
+        <div class="wjl_privilege_icon">🚫</div>
+        <div class="wjl_privilege_name">无广告阅读</div>
+      </div>
+    </div>
+    <div class="wjl_privilege_more">更多权益 ▾</div>
+  </div>
+
+  <!-- ========== 底部 Tab ========== -->
+  <nav class="wjl_tabbar">
+    <a href="index.html" class="wjl_tabbar_item">
+      <span class="wjl_tabbar_icon"><i class="iconfont icon-shouye"></i></span>
+      <span>推荐</span>
+    </a>
+    <a href="vip.html" class="wjl_tabbar_item wjl_tabbar_active">
+      <span class="wjl_tabbar_icon"><i class="iconfont icon-VIPzhuanqu"></i></span>
+      <span>V会员</span>
+    </a>
+    <a href="shelf.html" class="wjl_tabbar_item">
+      <span class="wjl_tabbar_icon"><i class="iconfont icon-jiarushujia_01"></i></span>
+      <span>书架</span>
+    </a>
+    <a href="profile.html" class="wjl_tabbar_item">
+      <span class="wjl_tabbar_icon"><i class="iconfont icon-wode"></i></span>
+      <span>我的</span>
+    </a>
+  </nav>
+
+  <script src="js/wujunlong.js"></script>
+  <script src="js/wjl_vip.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<!-- 姓名：吴君龙 | 学号：24001010912 | 时间：2026-12-10 | 大模型：Trae -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>腾讯动漫 - 漫画详情</title>
+  <link rel="stylesheet" href="css/wujunlong.css">
+  <link rel="stylesheet" href="fonts/iconfont/iconfont.css">
+  <link rel="stylesheet" href="css/wjl_detail.css">
+</head>
+<body>
+  <!-- ========== 顶部封面背景 ========== -->
+  <div class="wjl_cover_banner" id="wjl_cover_banner">
+    <a href="javascript:history.back()" class="wjl_back">‹</a>
+    <div class="wjl_banner_actions">
+      <span class="wjl_banner_icon"><i class="iconfont icon-sousuo"></i></span>
+      <span class="wjl_banner_icon"><i class="iconfont icon-gengduo"></i></span>
+    </div>
+  </div>
+
+  <!-- ========== 漫画信息卡片 ========== -->
+  <div class="wjl_info_card" id="wjl_info_card">
+    <div class="wjl_info_top">
+      <h1 class="wjl_comic_title" id="wjl_comic_title">加载中...</h1>
+      <div class="wjl_score_box">
+        <div class="wjl_score" id="wjl_comic_score">--</div>
+        <div class="wjl_score_stars" id="wjl_comic_stars">★★★★★</div>
+        <div class="wjl_score_count" id="wjl_comic_count">--人评分</div>
+      </div>
+    </div>
+    <div class="wjl_tag_row" id="wjl_tag_row"></div>
+    <p class="wjl_desc" id="wjl_comic_desc"></p>
+    <div class="wjl_author_row">
+      <span class="wjl_author_label">作者：</span>
+      <div class="wjl_author_avatar" id="wjl_author_avatar">🐱</div>
+      <span class="wjl_author_name" id="wjl_comic_author"></span>
+    </div>
+  </div>
+
+  <!-- ========== 章节列表 ========== -->
+  <div class="wjl_chapter_section">
+    <div class="wjl_chapter_header">
+      <span class="wjl_chapter_status" id="wjl_chapter_status">连载中</span>
+      <span class="wjl_chapter_update" id="wjl_chapter_update">每周更新</span>
+    </div>
+    <div class="wjl_chapter_tabs" id="wjl_chapter_tabs">
+      <span class="wjl_chap_tab wjl_chap_active">最新剧情</span>
+    </div>
+    <div class="wjl_chapter_grid" id="wjl_chapter_grid"></div>
+  </div>
+
+  <!-- ========== 评论区 ========== -->
+  <div class="wjl_comment_section">
+    <div class="wjl_comment_header">
+      <span class="wjl_comment_title">热门评论</span>
+      <span class="wjl_comment_count" id="wjl_comment_count"></span>
+    </div>
+    <div class="wjl_comment_list" id="wjl_comment_list"></div>
+  </div>
+
+  <!-- ========== AI 智能推荐 ========== -->
+  <div class="wjl_ai_section" id="wjl_ai_section">
+    <div class="wjl_ai_header">
+      <span class="wjl_ai_icon">🤖</span>
+      <span class="wjl_ai_title">AI 猜你喜欢</span>
+      <span class="wjl_ai_tag" id="wjl_ai_tag">智能推荐</span>
+    </div>
+    <div class="wjl_ai_text" id="wjl_ai_text">正在生成推荐语...</div>
+  </div>
+
+  <!-- ========== 发表评论（需登录） ========== -->
+  <div class="wjl_comment_form" id="wjl_comment_form">
+    <input type="text" id="wjl_comment_input" class="wjl_comment_input" placeholder="发表你的评论...">
+    <button class="wjl_comment_submit" onclick="wjl_submitComment()">发送</button>
+  </div>
+
+  <!-- ========== 底部固定操作栏 ========== -->
+  <nav class="wjl_bottom_bar">
+    <div class="wjl_bottom_item" onclick="wjl_toggleFavorite()">
+      <i class="iconfont" id="wjl_fav_icon">☆</i>
+      <span id="wjl_fav_text">收藏</span>
+    </div>
+    <div class="wjl_bottom_item" onclick="wjl_addShelf()">
+      <i class="iconfont icon-jiarushujia_01"></i>
+      <span>书架</span>
+    </div>
+    <div class="wjl_bottom_read" id="wjl_bottom_read">开始阅读</div>
+  </nav>
+
+  <script src="js/wujunlong.js"></script>
+  <script src="js/wjl_detail.js"></script>
+</body>
+</html>

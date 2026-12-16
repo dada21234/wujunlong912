@@ -1,0 +1,266 @@
+/* 姓名：吴君龙 | 学号：24001010912 | 时间：2026-12-10 | 大模型：Trae */
+/* 书架页样式 - 对照腾讯动漫参考图 */
+
+body { background: #fff; padding-bottom: 65px; }
+
+/* ========== 顶部分类 tab ========== */
+.wjl_shelf_tab {
+  display: flex;
+  gap: 24px;
+  padding: 16px 20px 8px;
+  background: #fff;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.wjl_shelf_tab::-webkit-scrollbar { display: none; }
+
+.wjl_shelf_tab_item {
+  font-size: 24px;
+  color: #999;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.wjl_shelf_tab_active {
+  color: #1a1a1a;
+}
+
+/* ========== 切换栏 ========== */
+.wjl_shelf_switch {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 12px 20px;
+}
+
+.wjl_shelf_switch_item {
+  font-size: 15px;
+  color: #999;
+  cursor: pointer;
+  padding-bottom: 4px;
+}
+
+.wjl_shelf_switch_active {
+  color: #ff6034;
+  font-weight: bold;
+}
+
+.wjl_shelf_remind {
+  margin-left: auto;
+  font-size: 13px;
+  color: #999;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* 开关样式 */
+.wjl_switch {
+  position: relative;
+  width: 40px;
+  height: 22px;
+}
+
+.wjl_switch input { opacity: 0; width: 0; height: 0; }
+
+.wjl_slider {
+  position: absolute;
+  inset: 0;
+  background: #ccc;
+  border-radius: 22px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.wjl_slider::before {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  left: 2px;
+  top: 2px;
+  background: #fff;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+.wjl_switch input:checked + .wjl_slider {
+  background: #ff6034;
+}
+
+.wjl_switch input:checked + .wjl_slider::before {
+  transform: translateX(18px);
+}
+
+/* ========== 筛选标签 ========== */
+.wjl_shelf_filters {
+  display: flex;
+  gap: 10px;
+  padding: 0 20px 16px;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.wjl_shelf_filters::-webkit-scrollbar { display: none; }
+
+.wjl_filter_tag {
+  font-size: 13px;
+  color: #666;
+  background: #f5f5f5;
+  padding: 6px 14px;
+  border-radius: 16px;
+  cursor: pointer;
+}
+
+.wjl_filter_sort {
+  color: #333;
+  font-weight: bold;
+}
+
+/* ========== 书架 Grid（3列） ========== */
+.wjl_shelf_grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  padding: 0 20px 20px;
+}
+
+.wjl_shelf_item {
+  cursor: pointer;
+}
+
+.wjl_shelf_cover {
+  width: 100%;
+  aspect-ratio: 3/4;
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+  background: #ddd;
+}
+
+.wjl_shelf_cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.wjl_shelf_badge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: #ff6034;
+  color: #fff;
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 8px 0 8px 0;
+}
+
+/* 取消收藏按钮：封面右上角圆形 × */
+.wjl_shelf_remove {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 22px;
+  height: 22px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 2;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.wjl_shelf_remove:hover {
+  background: #ff6034;
+  transform: scale(1.15);
+}
+
+.wjl_shelf_title {
+  font-size: 14px;
+  margin-top: 8px;
+  color: #1a1a1a;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wjl_shelf_progress {
+  font-size: 11px;
+  color: #999;
+  margin-top: 2px;
+}
+
+/* ========== 空状态 ========== */
+.wjl_shelf_empty {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.wjl_empty_icon {
+  font-size: 60px;
+  margin-bottom: 16px;
+}
+
+.wjl_empty_icon + p {
+  font-size: 16px;
+  color: #333;
+  font-weight: bold;
+}
+
+.wjl_empty_hint {
+  font-size: 13px;
+  color: #999;
+  margin-top: 8px;
+}
+
+.wjl_empty_btn {
+  display: inline-block;
+  margin-top: 20px;
+  background: #ff6034;
+  color: #fff;
+  padding: 10px 30px;
+  border-radius: 20px;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+/* ========== 底部 Tab ========== */
+.wjl_tabbar {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  background: #fff;
+  display: flex;
+  border-top: 1px solid #eee;
+  padding: 10px 0 14px;
+  z-index: 100;
+}
+
+.wjl_tabbar_item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  text-decoration: none;
+  color: #999;
+  font-size: 11px;
+}
+
+.wjl_tabbar_icon .iconfont {
+  font-size: 24px;
+}
+
+.wjl_tabbar_active {
+  color: #ff6034;
+  font-weight: bold;
+}

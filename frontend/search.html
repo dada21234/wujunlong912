@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<!-- 姓名：吴君龙 | 学号：24001010912 | 时间：2026-12-10 | 大模型：Trae -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>腾讯动漫 - 搜索</title>
+  <link rel="stylesheet" href="css/wujunlong.css">
+  <link rel="stylesheet" href="fonts/iconfont/iconfont.css">
+  <link rel="stylesheet" href="css/wjl_search.css">
+</head>
+<body>
+  <!-- ========== 顶部搜索栏 ========== -->
+  <nav class="wjl_search_top">
+    <a href="index.html" class="wjl_back">‹</a>
+    <div class="wjl_search_box">
+      <i class="iconfont icon-sousuo"></i>
+      <input type="text" id="wjl_search_input" class="wjl_search_input" placeholder="搜索漫画、作者" autocomplete="off">
+    </div>
+    <span class="wjl_search_action" onclick="wjl_doSearch()">搜索</span>
+  </nav>
+
+  <!-- ========== 搜索历史（有历史时显示） ========== -->
+  <div class="wjl_history_section" id="wjl_history_section" style="display:none;">
+    <div class="wjl_history_header">
+      <span>搜索历史</span>
+      <span class="wjl_history_clear" onclick="wjl_clearHistory()">✕</span>
+    </div>
+    <div class="wjl_history_tags" id="wjl_history_tags"></div>
+  </div>
+
+  <!-- ========== 搜索发现（无关键词时显示） ========== -->
+  <div class="wjl_discover_section" id="wjl_discover_section">
+    <h3 class="wjl_section_title">搜索发现</h3>
+    <div class="wjl_discover_tags">
+      <span class="wjl_disc_tag">俺老子是萝莉</span>
+      <span class="wjl_disc_tag">尸兄</span>
+      <span class="wjl_disc_tag">都督大人宠妻录</span>
+      <span class="wjl_disc_tag">一个关于糖果的故事</span>
+      <span class="wjl_disc_tag">我的萝莉弟弟</span>
+      <span class="wjl_disc_tag">暗恋</span>
+      <span class="wjl_disc_tag wjl_disc_orange">⊜ 战斗</span>
+      <span class="wjl_disc_orange">⊜ 古风</span>
+      <span class="wjl_disc_tag wjl_disc_orange">⊜ 灵异</span>
+    </div>
+  </div>
+
+  <!-- ========== 搜索结果（有关键词时显示） ========== -->
+  <div class="wjl_result_section" id="wjl_result_section" style="display:none;">
+    <div class="wjl_result_header">
+      <span class="wjl_result_title">漫画</span>
+      <span class="wjl_result_hint" id="wjl_result_hint"></span>
+    </div>
+    <div class="wjl_result_list" id="wjl_result_list"></div>
+  </div>
+
+  <!-- 页脚 -->
+  <footer class="wjl_footer">腾讯动漫 © 2026 | 吴君龙 24001010912</footer>
+
+  <script src="js/wujunlong.js"></script>
+  <script src="js/wjl_search.js"></script>
+</body>
+</html>
