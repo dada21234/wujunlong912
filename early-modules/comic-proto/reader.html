@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>腾讯动漫 · 在线阅读 | 24001010912 吴君龙</title>
+  <meta name="description" content="腾讯动漫风格仿站阅读页，支持阅读进度、章节切换与键盘翻页。">
+  <meta name="theme-color" content="#07080d">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <script>document.documentElement.dataset.theme = localStorage.getItem('sang_theme') || 'dark';</script>
+</head>
+<body data-page="reader" class="sang_reader_body">
+  <div class="sang_reader_progress" id="sang_reader_progress"></div>
+
+  <header class="sang_reader_top">
+    <div class="sang_container sang_reader_top__inner">
+      <a class="sang_iconbtn" id="sang_reader_back" href="detail.html?id=c01" aria-label="返回作品详情">
+        <svg class="sang_icon"><use href="assets/img/icons.svg#i-arrow-left"></use></svg>
+      </a>
+      <div style="min-width:0">
+        <div class="sang_reader_top__title" id="sang_reader_title">正在加载…</div>
+        <div class="sang_reader_top__meta" id="sang_reader_meta">第 1 话</div>
+      </div>
+      <div class="sang_reader_top__tools">
+        <button class="sang_iconbtn" id="sang_reader_catalog" type="button" aria-label="打开章节目录" aria-expanded="false">
+          <svg class="sang_icon"><use href="assets/img/icons.svg#i-menu"></use></svg>
+        </button>
+        <button class="sang_iconbtn" type="button" data-sang-theme-icon aria-label="切换主题"></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="sang_reader_main" id="sang_main">
+    <div class="sang_reader_head">
+      <h1 id="sang_reader_chapter_title">正在加载章节…</h1>
+      <p id="sang_reader_chapter_meta">腾讯动漫 · 课程仿站</p>
+    </div>
+
+    <div id="sang_reader_pages"></div>
+
+    <div class="sang_reader_nav">
+      <a class="sang_btn" id="sang_reader_prev" href="#">
+        <svg class="sang_icon sang_icon--sm"><use href="assets/img/icons.svg#i-arrow-left"></use></svg>
+        <span data-nav-label>上一话</span>
+      </a>
+      <a class="sang_btn sang_btn--primary" id="sang_reader_next" href="#">
+        <span data-nav-label>下一话</span>
+        <svg class="sang_icon sang_icon--sm"><use href="assets/img/icons.svg#i-arrow-right"></use></svg>
+      </a>
+    </div>
+    <p class="sang_reader_tip">← → 方向键翻页 · 阅读进度会自动保存到本地</p>
+  </main>
+
+  <div class="sang_mask" id="sang_mask"></div>
+
+  <aside class="sang_reader_drawer" id="sang_reader_drawer" aria-hidden="true" aria-label="章节目录">
+    <div class="sang_reader_drawer__head">
+      <span class="sang_block__title" style="font-size:16px">章节目录</span>
+      <button class="sang_iconbtn sang_iconbtn--plain" id="sang_reader_drawer_close" type="button" aria-label="关闭目录">
+        <svg class="sang_icon"><use href="assets/img/icons.svg#i-close"></use></svg>
+      </button>
+    </div>
+    <div class="sang_reader_chapters" id="sang_reader_chapters"></div>
+  </aside>
+
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/reader.js"></script>
+</body>
+</html>

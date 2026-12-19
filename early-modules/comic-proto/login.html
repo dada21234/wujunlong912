@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>腾讯动漫 · 登录注册 | 24001010912 吴君龙</title>
+  <meta name="description" content="腾讯动漫风格仿站登录页，支持本地模拟登录与表单校验。">
+  <meta name="theme-color" content="#07080d">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <script>document.documentElement.dataset.theme = localStorage.getItem('sang_theme') || 'dark';</script>
+</head>
+<body data-page="login">
+  <div data-sang-header></div>
+
+  <main id="sang_main">
+    <div class="sang_container">
+      <div class="sang_login">
+        <section class="sang_login__art">
+          <h2>在这里，<br>每一页都有<em>热血</em>在燃烧</h2>
+          <p>追更、收藏、评论，和千万读者一起，等下一话更新。登录后即可同步你的书架与阅读进度。</p>
+          <div class="sang_login__art_badges">
+            <span>18 部精选作品</span>
+            <span>每周 5 部新作</span>
+            <span>纯本地 Mock 数据</span>
+          </div>
+        </section>
+
+        <section class="sang_login__form">
+          <div class="sang_login__tabs" role="tablist" aria-label="登录或注册">
+            <button class="sang_login__tab sang_is_active" type="button" data-auth-tab="login" role="tab" aria-selected="true">登录</button>
+            <button class="sang_login__tab" type="button" data-auth-tab="register" role="tab" aria-selected="false">注册</button>
+          </div>
+
+          <div class="sang_login__pane sang_is_active" id="sang_pane_login">
+            <form id="sang_login_form" novalidate>
+              <div class="sang_field">
+                <label class="sang_label" for="sang_login_account">手机号 / 学号</label>
+                <input class="sang_input" id="sang_login_account" autocomplete="username" placeholder="请输入手机号或学号">
+              </div>
+              <div class="sang_field">
+                <label class="sang_label" for="sang_login_password">密码</label>
+                <div class="sang_login__input_wrap">
+                  <input class="sang_input" id="sang_login_password" type="password" autocomplete="current-password" placeholder="请输入密码">
+                  <button class="sang_login__eye" type="button" data-eye="sang_login_password" aria-label="显示密码">
+                    <svg class="sang_icon sang_icon--sm"><use href="assets/img/icons.svg#i-eye"></use></svg>
+                  </button>
+                </div>
+              </div>
+              <p class="sang_error" id="sang_login_error"></p>
+              <div class="sang_login__row">
+                <label class="sang_check"><input type="checkbox" id="sang_remember">记住账号</label>
+                <a href="javascript:void(0)" id="sang_forgot">忘记密码？</a>
+              </div>
+              <button class="sang_btn sang_btn--primary sang_btn--block" type="submit">登录</button>
+              <div class="sang_login__divider">演示账号</div>
+              <p class="sang_login__demo">学号 24001010912 · 密码 123456（任意合法输入也可登录）</p>
+            </form>
+          </div>
+
+          <div class="sang_login__pane" id="sang_pane_register">
+            <form id="sang_register_form" novalidate>
+              <div class="sang_field">
+                <label class="sang_label" for="sang_reg_nickname">昵称</label>
+                <input class="sang_input" id="sang_reg_nickname" maxlength="12" placeholder="2-12 个字符">
+              </div>
+              <div class="sang_field">
+                <label class="sang_label" for="sang_reg_account">手机号 / 邮箱</label>
+                <input class="sang_input" id="sang_reg_account" placeholder="用于登录的账号">
+              </div>
+              <div class="sang_field">
+                <label class="sang_label" for="sang_reg_password">设置密码</label>
+                <div class="sang_login__input_wrap">
+                  <input class="sang_input" id="sang_reg_password" type="password" placeholder="至少 6 位字符">
+                  <button class="sang_login__eye" type="button" data-eye="sang_reg_password" aria-label="显示密码">
+                    <svg class="sang_icon sang_icon--sm"><use href="assets/img/icons.svg#i-eye"></use></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="sang_field">
+                <label class="sang_label" for="sang_reg_confirm">确认密码</label>
+                <input class="sang_input" id="sang_reg_confirm" type="password" placeholder="再输入一次密码">
+              </div>
+              <p class="sang_error" id="sang_reg_error"></p>
+              <div class="sang_login__row">
+                <label class="sang_check"><input type="checkbox" id="sang_agree">我已阅读并同意《用户协议》</label>
+              </div>
+              <button class="sang_btn sang_btn--primary sang_btn--block" type="submit">创建账号</button>
+            </form>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div data-sang-footer></div>
+
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/login.js"></script>
+</body>
+</html>

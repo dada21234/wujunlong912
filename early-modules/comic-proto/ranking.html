@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>腾讯动漫 · 人气排行榜 | 24001010912 吴君龙</title>
+  <meta name="description" content="腾讯动漫风格仿站排行榜：周榜、月榜、新作榜，看看大家都在追什么。">
+  <meta name="theme-color" content="#07080d">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <script>document.documentElement.dataset.theme = localStorage.getItem('sang_theme') || 'dark';</script>
+</head>
+<body data-page="ranking">
+  <div data-sang-header></div>
+
+  <main id="sang_main" class="sang_page">
+    <div class="sang_container">
+      <section class="sang_rank_hero">
+        <span class="sang_rank_hero__badge">
+          <svg class="sang_icon sang_icon--sm"><use href="assets/img/icons.svg#i-trophy"></use></svg>
+          每周一 06:00 更新
+        </span>
+        <h1>人气排行榜</h1>
+        <p>每一张月票，都是读者投给作品的一束光。看看这一期，谁站在了最高处。</p>
+      </section>
+
+      <div class="sang_block__head" style="margin-top:28px">
+        <div class="sang_rank_tabs" id="sang_ranking_tabs" role="tablist" aria-label="榜单切换">
+          <button class="sang_rank_tab sang_is_active" type="button" data-rank="weekly" role="tab" aria-selected="true">周人气榜</button>
+          <button class="sang_rank_tab" type="button" data-rank="monthly" role="tab" aria-selected="false">月票榜</button>
+          <button class="sang_rank_tab" type="button" data-rank="new" role="tab" aria-selected="false">新作榜</button>
+        </div>
+        <span class="sang_tip" id="sang_rank_update" style="margin-left:auto"></span>
+      </div>
+
+      <div class="sang_rank_layout">
+        <div>
+          <div class="sang_podium" id="sang_podium"></div>
+          <div class="sang_rank_panel" style="margin-top:20px">
+            <div class="sang_rank_list" id="sang_rank_full"></div>
+          </div>
+        </div>
+
+        <aside style="display:grid;gap:16px;align-content:start">
+          <div class="sang_panel">
+            <div class="sang_block__head" style="margin-bottom:10px">
+              <h3 class="sang_block__title" style="font-size:16px">榜单规则</h3>
+            </div>
+            <ol style="display:grid;gap:10px;color:var(--sang_text_2);font-size:12.5px;counter-reset:sang_rule">
+              <li style="display:flex;gap:9px"><b style="color:var(--sang_primary)">01</b><span>月票由读者在作品详情页投出，每日上限 3 张。</span></li>
+              <li style="display:flex;gap:9px"><b style="color:var(--sang_primary)">02</b><span>周榜统计最近 7 天新增月票，月榜统计自然月累计。</span></li>
+              <li style="display:flex;gap:9px"><b style="color:var(--sang_primary)">03</b><span>新作榜仅收录上架 90 天内的作品，按追更人数排序。</span></li>
+              <li style="display:flex;gap:9px"><b style="color:var(--sang_primary)">04</b><span>榜单数据由本地 Mock 接口提供，仅用于课程演示。</span></li>
+            </ol>
+          </div>
+
+          <div class="sang_panel">
+            <div class="sang_block__head" style="margin-bottom:12px">
+              <h3 class="sang_block__title" style="font-size:16px">冲榜新星</h3>
+            </div>
+            <div id="sang_rank_rising" style="display:grid;gap:10px"></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div data-sang-footer></div>
+
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/ranking.js"></script>
+</body>
+</html>

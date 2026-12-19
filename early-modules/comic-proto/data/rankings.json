@@ -1,0 +1,38 @@
+{
+  "weekly": [
+    { "id": "c02", "trend": 0, "ticket": 128600 },
+    { "id": "c03", "trend": 1, "ticket": 112400 },
+    { "id": "c01", "trend": -1, "ticket": 98210 },
+    { "id": "c04", "trend": 2, "ticket": 87600 },
+    { "id": "c16", "trend": 0, "ticket": 81200 },
+    { "id": "c06", "trend": 3, "ticket": 76400 },
+    { "id": "c14", "trend": -2, "ticket": 72800 },
+    { "id": "c13", "trend": 4, "ticket": 68300 },
+    { "id": "c18", "trend": -1, "ticket": 64100 },
+    { "id": "c07", "trend": 0, "ticket": 61500 }
+  ],
+  "monthly": [
+    { "id": "c02", "trend": 0, "ticket": 486200 },
+    { "id": "c01", "trend": 1, "ticket": 452800 },
+    { "id": "c16", "trend": -1, "ticket": 398400 },
+    { "id": "c03", "trend": 2, "ticket": 376100 },
+    { "id": "c04", "trend": 0, "ticket": 342600 },
+    { "id": "c14", "trend": 3, "ticket": 318200 },
+    { "id": "c06", "trend": -2, "ticket": 296500 },
+    { "id": "c13", "trend": 1, "ticket": 274300 },
+    { "id": "c08", "trend": 5, "ticket": 258900 },
+    { "id": "c11", "trend": -1, "ticket": 241700 }
+  ],
+  "new": [
+    { "id": "c13", "trend": 0, "ticket": 52100 },
+    { "id": "c18", "trend": 2, "ticket": 48600 },
+    { "id": "c15", "trend": 1, "ticket": 42300 },
+    { "id": "c10", "trend": -1, "ticket": 39800 },
+    { "id": "c08", "trend": 3, "ticket": 36400 },
+    { "id": "c09", "trend": 0, "ticket": 33100 },
+    { "id": "c12", "trend": -2, "ticket": 29800 },
+    { "id": "c17", "trend": 1, "ticket": 27600 },
+    { "id": "c05", "trend": 0, "ticket": 24800 },
+    { "id": "c07", "trend": 2, "ticket": 22100 }
+  ]
+}

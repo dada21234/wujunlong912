@@ -1,0 +1,9 @@
+node_modules/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+
+# 验收过程中临时生成的截图与浏览器配置
+shots/

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS内部对象</title>
+</head>
+<body>
+    <script>
+        //math
+        console.log(Math.floor(1.9));//向下取整
+        console.log(Math.ceil(1.1));//向上取整
+        console.log(Math.round(1.5));//四舍五入
+        console.log(Math.max(1,2,3,4,5));//最大值
+        console.log(Math.min(1,2,3,4,5));//最小值
+        console.log(Math.random());//随机数[0,1)
+        console.log(Math.random()*10);//随机数[0,10)
+        console.log(Math.random()*10+1);//随机数[1,11)
+        console.log(Math.floor(Math.random()*10+1));//随机整数[1,10]
+        //date
+        var date = new Date();
+        console.log(date.getFullYear());//年
+        console.log(date.getMonth());//月 0-11
+        console.log(date.getDate());//日
+        console.log(date.getDay());//星期几 0-6 0是星期天
+        console.log(date.getHours());//小时
+        console.log(date.getMinutes());//分钟
+        console.log(date.getSeconds());//秒
+        console.log(date.getTime());//时间戳1970-01-01 00:00:00到现在的毫秒数
+        //数组
+        var arr = [1,2,3,4,5,'a','b','c'];4
+        var arr1 = new Array(1,2,3,4,5,'a','b','c');//创建数组的两种方式
+        var arr2 = new Array(5);//有5个空位的数组
+        var arr3 = new Array.of(5);//有一个元素5的数组
+        
+
+
+    </script>
+</body>
+</html>

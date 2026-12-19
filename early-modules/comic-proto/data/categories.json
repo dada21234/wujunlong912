@@ -1,0 +1,13 @@
+[
+  { "key": "全部", "icon": "i-grid", "desc": "全站热门作品" },
+  { "key": "热血", "icon": "i-fire", "desc": "燃到最后一页" },
+  { "key": "玄幻", "icon": "i-sparkle", "desc": "万古洪荒，逆天改命" },
+  { "key": "恋爱", "icon": "i-heart", "desc": "心动与眼泪" },
+  { "key": "古风", "icon": "i-bookmark", "desc": "衣袂翻飞，山河入梦" },
+  { "key": "搞笑", "icon": "i-message", "desc": "快乐源泉" },
+  { "key": "都市", "icon": "i-home", "desc": "异能藏于市井" },
+  { "key": "仙侠", "icon": "i-compass", "desc": "御剑问长生" },
+  { "key": "科幻", "icon": "i-play", "desc": "星海与机甲" },
+  { "key": "悬疑", "icon": "i-eye", "desc": "真相藏在下一页" },
+  { "key": "奇幻", "icon": "i-layers", "desc": "龙与少年的世界" }
+]

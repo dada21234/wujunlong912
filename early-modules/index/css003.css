@@ -1,0 +1,109 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+}
+.parent{
+    
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    padding: 10px;
+    max-width: 760px;
+    margin: 0 auto;
+}
+h2{
+    text-align: center;
+    margin: 10px;
+    grid-column: span 4;
+}
+.box{
+    width: 160px;
+    height: 160px;
+    background-color: blue;
+    padding: 20px;
+    text-align: center;
+    font-size: 30px;
+    transition: all 0.8s;
+    line-height: 160px;
+    animation: boxIn 1s ease-in-out;
+}
+.box:nth-child(2){
+    background-color: red;
+    font-size: 100px;
+}
+.box:nth-child(3):hover{
+    border-radius: 50%;
+    
+}
+.box:nth-child(4):hover{
+    box-shadow: 10px 10px 10px #000;
+}
+/*nthoftype(4)是第4个元素*/
+.box:nth-of-type(4):hover{
+   text-shadow: 5px 5px 5px #000;
+}
+.box:nth-of-type(5):hover{
+    background: linear-gradient(to right, red, yellow,green,blue);
+}
+.box:nth-of-type(6):hover{
+    background: radial-gradient(circle,red,green,yellow);
+}
+.box:nth-of-type(7):hover{
+    transform: rotate(360deg);
+}
+.box:nth-of-type(8):hover{
+    transform: translate(50px,50px);
+}
+.box:nth-last-child(4):hover{
+    transform: skew(45deg, 45deg);
+}
+.box:nth-last-child(3):hover{
+    transform: scale(0.5);
+}
+.box:nth-last-child(2):hover{
+    transform: scaleX(0.5) rotate(45deg);
+}
+.box:last-child:hover::after{
+    content:'@';
+    color:orange;
+}
+.box:nth-child(even)::first-letter{
+    color: green;
+    font-size: 50px;
+}   
+@keyframes boxIn{
+    from{
+        transform: translateY(-100px);
+        opacity: 0;
+    }
+    to{
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+.box:nth-child(2){
+    animation-delay: 0.1s;
+}
+.box:nth-child(3){
+    animation-delay: 0.2s;
+}
+.box:nth-child(4){
+    animation-delay: 0.3s;
+}
+.box:nth-child(5){
+    animation-delay: 0.4s;
+}
+.box:nth-child(6){
+    animation-delay: 0.5s;
+}
+.box:nth-child(7){
+    animation-delay: 0.6s;
+}
+.box:nth-child(8){
+    animation-delay: 0.7s;
+}
+.box:nth-child(9){
+    animation-delay: 0.8s;
+}

@@ -1,0 +1,16 @@
+{
+  "id": "5238926",
+  "name": "svj0912",
+  "font_family": "iconfont",
+  "css_prefix_text": "icon-",
+  "description": "",
+  "glyphs": [
+    {
+      "icon_id": "48570045",
+      "name": "filter",
+      "font_class": "filter",
+      "unicode": "e601",
+      "unicode_decimal": 58881
+    }
+  ]
+}

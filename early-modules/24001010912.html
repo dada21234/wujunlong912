@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<!--英文叹号回车  -->
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>自我介绍</title>
+    <link rel="stylesheet" href="./htlm.css">
+    <style>
+           /* CSS选择器：
+           （1）标签选择器（一般全局CSS用）
+           （2）类选择器
+           （3）id选择器
+           （4）后代选择器
+           （5）群组选择器  */
+   /* 全局css*/
+   *{
+       margin: 0;
+       padding: 0;
+   }
+   ul{
+       list-style: none;
+   }
+   a{
+       text-decoration: none;
+       color: black;
+   }
+   /* img比较特殊是行内块元素，可以设置宽高，边框等属性 */
+   img{
+       border: none;
+       display: block;
+       padding: 100PX 200PX;
+       width: 80;
+       height: 80;
+   }
+   /* 类选择器 */
+   .title-demo{
+       color: blue;
+       background: black;
+       padding: 10px 20px ;
+       border: 1px solid red;
+       text-align: center;
+    vertical-align: middle; /* 垂直也居中（可选） */
+   }
+   /* id选择器 */
+   #me-table{
+       width: 600px;
+       border: 1px solid green;
+       /* margin和padding两个值分别是上下和左右 */
+       margin: 0 auto;
+   }
+   /* 后代选择器 */
+   #me-table caption{
+       color: black;
+       font-size: 50px;
+       font-weight: bold;
+   }       
+   /* 群组选择器 */
+   ol,ul,.text-cont{
+       margin: 10px 0;
+    padding: 10px;
+    color: purple;
+   }
+   /*伪类*/
+   .btn:hover{
+    background:red;
+   }
+
+    </style>
+     
+</head>
+
+<body>
+    <h2 class="title-demo">自我介绍</h2>
+    <hr>
+  
+
+    
+    <h3>我喜欢做的事情</h3>
+    <ul class="list-demo" >
+        <li>打游戏</li>
+        <li>看电影</li>
+        <li>看书</li>
+    </ul>
+   
+    
+   
+    <table id="me-table" border="2" cellspacing="0" cellpadding="3">
+        <caption>个人信息</caption>
+        <!-- （tr>td*3）*4回车 实现的是三行四列的表格 -->
+        <tr>
+            <th>姓名</th>
+            <th>年龄</th>
+            <th>性别</th>
+            <th>学号</th>
+            <th>专业</th>
+        </tr>
+        <tr>
+            <td>吴君龙</td>
+            <td>20</td>
+            <td>男</td>
+            <td>24001010912</td>
+            <td>计算机科学与技术</td>
+            
+        </tr>
+        
+    </table>
+    
+     <img src="./img/f1.jpg" alt="谢谢大家">
+    
+    <h2 class="title-demo"  >表单</h2>
+
+    <form action="http://baidu.com" name="fm" method="post">
+        
+       
+        <!-- h5出现的内容 -->
+        <p>邮箱：
+            <input type="email" name="email" id="email">
+        </p>
+        
+        <p>
+            性别：
+            <input type="radio" name="gender" value="f">女
+            <input type="radio" name="gender" value="m">男
+        </p>
+        <p>
+            爱好：
+            <input type="checkbox" name="hobby" value="c"> 游戏 </input>
+            <input type="checkbox" name="hobby" value="s"> 电影</input>
+             <input type="checkbox" name="hobby" value="r"> 书籍</input>
+           
+        </p>
+        <p>
+            自我介绍：
+            <textarea name="intro" id="intro" cols="20" rows="15"></textarea>
+        </p>
+        <p>
+            籍贯：
+            <select name="city" id="city">
+                <option value="beijing">四川</option>
+                <option value="shanghai">上海</option>
+                <option value="guangzhou">广州</option>
+            </select>
+
+        </p>
+        
+            </input>
+        </p>
+
+    </form>
+    <button>
+        表单外的按钮 
+    </button>
+
+
+</body>
+
+</html>

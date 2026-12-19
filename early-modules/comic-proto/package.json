@@ -1,0 +1,10 @@
+{
+  "name": "tencent-comic-clone",
+  "version": "1.0.0",
+  "private": true,
+  "description": "高级网页设计 I 课程作业：腾讯动漫风格仿站（原生 HTML / CSS / JavaScript）",
+  "scripts": {
+    "start": "node server.js",
+    "assets": "node tools/gen-assets.js"
+  }
+}

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>腾讯动漫 · 首页 | 24001010912 吴君龙</title>
+  <meta name="description" content="腾讯动漫风格仿站首页：精选推荐、人气榜单、新作速递，海量国漫在线阅读。">
+  <meta name="theme-color" content="#07080d">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <script>document.documentElement.dataset.theme = localStorage.getItem('sang_theme') || 'dark';</script>
+</head>
+<body data-page="home">
+  <div data-sang-header></div>
+
+  <main id="sang_main">
+    <div class="sang_container">
+      <section class="sang_hero" id="sang_hero" aria-label="精选作品轮播">
+        <div id="sang_hero_slides"></div>
+        <div class="sang_hero__dots" id="sang_hero_dots"></div>
+        <button class="sang_hero__arrow sang_hero__arrow--prev" id="sang_hero_prev" type="button" aria-label="上一张">
+          <svg class="sang_icon"><use href="assets/img/icons.svg#i-arrow-left"></use></svg>
+        </button>
+        <button class="sang_hero__arrow sang_hero__arrow--next" id="sang_hero_next" type="button" aria-label="下一张">
+          <svg class="sang_icon"><use href="assets/img/icons.svg#i-arrow-right"></use></svg>
+        </button>
+      </section>
+
+      <nav class="sang_quick" id="sang_quick" aria-label="快捷分类"></nav>
+
+      <section class="sang_section">
+        <div class="sang_section__head">
+          <h2 class="sang_section__title">今日推荐</h2>
+          <p class="sang_section__desc">编辑部每天翻牌子的作品</p>
+          <a class="sang_section__more" href="category.html">全部作品
+            <svg class="sang_icon sang_icon--sm"><use href="assets/img/icons.svg#i-arrow-right"></use></svg>
+          </a>
+        </div>
+        <div class="sang_grid" id="sang_featured"></div>
+      </section>
+
+      <section class="sang_section">
+        <div class="sang_section__head">
+          <h2 class="sang_section__title">人气榜单</h2>
+          <p class="sang_section__desc">每一张月票都是读者的心意</p>
+          <div class="sang_rank_tabs" id="sang_home_rank_tabs" role="tablist" aria-label="榜单切换">
+            <button class="sang_rank_tab sang_is_active" type="button" data-rank="weekly" role="tab" aria-selected="true">周榜</button>
+            <button class="sang_rank_tab" type="button" data-rank="monthly" role="tab" aria-selected="false">月榜</button>
+            <button class="sang_rank_tab" type="button" data-rank="new" role="tab" aria-selected="false">新作榜</button>
+          </div>
+          <a class="sang_section__more" href="ranking.html">完整榜单
+            <svg class="sang_icon sang_icon--sm"><use href="assets/img/icons.svg#i-arrow-right"></use></svg>
+          </a>
+        </div>
+        <div class="sang_rank_board">
+          <div class="sang_rank_panel">
+            <div class="sang_rank_list" id="sang_home_rank"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sang_section">
+        <div class="sang_section__head">
+          <h2 class="sang_section__title">新作速递</h2>
+          <p class="sang_section__desc">刚上架就值得追的热乎作品</p>
+          <a class="sang_section__more" href="category.html?sort=new">更多新作
+            <svg class="sang_icon sang_icon--sm"><use href="assets/img/icons.svg#i-arrow-right"></use></svg>
+          </a>
+        </div>
+        <div class="sang_grid" id="sang_new"></div>
+      </section>
+
+      <section class="sang_section">
+        <div class="sang_section__head">
+          <h2 class="sang_section__title">完结佳作</h2>
+          <p class="sang_section__desc">一口气看到大结局的快乐</p>
+          <a class="sang_section__more" href="category.html?status=完结">查看全部
+            <svg class="sang_icon sang_icon--sm"><use href="assets/img/icons.svg#i-arrow-right"></use></svg>
+          </a>
+        </div>
+        <div class="sang_grid" id="sang_finished"></div>
+      </section>
+
+      <section class="sang_rank_hero" aria-label="加入书架">
+        <div class="sang_rank_hero__badge">阅读计划</div>
+        <h1>把喜欢的作品，装进你的书架</h1>
+        <p>收藏、追更、阅读历史全部保存在本地，无需登录也能随时继续上次的进度。</p>
+        <div class="sang_detail__actions" style="margin:22px 0 0">
+          <a class="sang_btn sang_btn--primary" href="category.html">去逛逛分类</a>
+          <a class="sang_btn sang_btn--ghost" href="mine.html">查看我的收藏</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div data-sang-footer></div>
+
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/home.js"></script>
+</body>
+</html>

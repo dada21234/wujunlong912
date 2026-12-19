@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>腾讯动漫 · 搜索作品 | 24001010912 吴君龙</title>
+  <meta name="description" content="搜索腾讯动漫风格仿站的作品、作者与题材，支持实时联想。">
+  <meta name="theme-color" content="#07080d">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <script>document.documentElement.dataset.theme = localStorage.getItem('sang_theme') || 'dark';</script>
+</head>
+<body data-page="search">
+  <div data-sang-header></div>
+
+  <main id="sang_main" class="sang_page">
+    <div class="sang_container">
+      <section class="sang_search_hero">
+        <h1>搜索你想看的作品</h1>
+        <p>输入作品名、作者或题材，试试「斗破」「热血」「米二」</p>
+        <div class="sang_search_wrap">
+          <form class="sang_search_big" id="sang_search_form" action="search.html" method="get" role="search">
+            <svg class="sang_icon"><use href="assets/img/icons.svg#i-search"></use></svg>
+            <input type="search" name="q" id="sang_search_input" placeholder="搜索作品 / 作者 / 题材" autocomplete="off" aria-label="搜索关键词">
+            <button type="submit">搜索</button>
+          </form>
+          <div class="sang_search_suggest" id="sang_search_suggest" hidden></div>
+        </div>
+        <div class="sang_hot" id="sang_hot"></div>
+        <div class="sang_history" id="sang_history"></div>
+      </section>
+
+      <section class="sang_section" style="margin-top:34px">
+        <div class="sang_section__head">
+          <h2 class="sang_section__title" id="sang_search_title">搜索结果</h2>
+          <span class="sang_tip" id="sang_search_count"></span>
+        </div>
+        <div class="sang_grid" id="sang_search_results"></div>
+      </section>
+    </div>
+  </main>
+
+  <div data-sang-footer></div>
+
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/search.js"></script>
+</body>
+</html>

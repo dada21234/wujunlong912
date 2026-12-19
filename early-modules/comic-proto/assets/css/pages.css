@@ -1,0 +1,545 @@
+/* ==========================================================================
+   页面级样式（分类 / 详情 / 阅读 / 排行 / 搜索 / 我的 / 后台 / 登录）
+   ========================================================================== */
+
+/* ------------------------------------------------------------- 通用页头 */
+.sang_page { padding-bottom: 20px; }
+.sang_page_head {
+  padding: 32px 0 20px;
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 18px; flex-wrap: wrap;
+}
+.sang_page_head h1 { font-size: clamp(24px, 3vw, 34px); font-weight: 900; letter-spacing: 1px; }
+.sang_page_head p { color: var(--sang_text_3); font-size: 13px; margin-top: 4px; }
+.sang_crumb { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--sang_text_3); margin-bottom: 8px; }
+.sang_crumb a:hover { color: var(--sang_primary); }
+.sang_crumb svg { width: 12px; height: 12px; opacity: 0.6; }
+
+.sang_panel {
+  background: var(--sang_panel);
+  border: 1px solid var(--sang_line);
+  border-radius: var(--sang_radius);
+  padding: 24px;
+}
+
+.sang_pager { display: flex; justify-content: center; align-items: center; gap: 8px; margin: 34px 0 10px; }
+.sang_pager button {
+  min-width: 38px; height: 38px; padding: 0 12px; border-radius: 10px;
+  border: 1px solid var(--sang_line); color: var(--sang_text_2); font-size: 13px;
+  transition: 0.25s;
+}
+.sang_pager button:hover:not(:disabled) { color: var(--sang_text); border-color: var(--sang_line_2); }
+.sang_pager button.sang_is_active { background: var(--sang_primary); border-color: transparent; color: #fff; font-weight: 600; }
+.sang_pager button:disabled { opacity: 0.35; cursor: not-allowed; }
+
+/* ------------------------------------------------------------- 分类页 */
+.sang_filter {
+  display: grid; gap: 14px; padding: 20px 24px; margin-bottom: 24px;
+  border-radius: 20px; background: var(--sang_panel);
+  border: 1px solid var(--sang_line);
+}
+.sang_filter__row { display: flex; align-items: flex-start; gap: 14px; }
+.sang_filter__label {
+  flex: none; width: 62px; padding-top: 6px;
+  font-size: 13px; color: var(--sang_text_3);
+}
+.sang_chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.sang_result_bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  flex-wrap: wrap; margin-bottom: 16px; color: var(--sang_text_3); font-size: 13px;
+}
+.sang_result_bar b { color: var(--sang_primary); font-weight: 700; }
+.sang_result_bar__tools { display: flex; align-items: center; gap: 10px; }
+.sang_result_bar .sang_select { height: 36px; width: 132px; font-size: 12px; background-position: calc(100% - 16px) 15px, calc(100% - 11px) 15px; }
+
+.sang_load_more {
+  margin: 30px auto 0; display: flex; align-items: center; gap: 8px;
+  height: 44px; padding: 0 26px; border-radius: 999px;
+  border: 1px solid var(--sang_line_2); color: var(--sang_text_2);
+  transition: 0.25s;
+}
+.sang_load_more:hover { color: var(--sang_text); border-color: var(--sang_primary); }
+
+/* ------------------------------------------------------------- 详情页 */
+.sang_detail { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 40px; padding-top: 30px; }
+.sang_detail__aside { position: sticky; top: 94px; align-self: start; }
+.sang_detail__cover {
+  position: relative; border-radius: 20px; overflow: hidden;
+  border: 1px solid var(--sang_line); box-shadow: var(--sang_shadow);
+  background: var(--sang_panel_3);
+}
+.sang_detail__cover img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+.sang_detail__cover::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.5), transparent 45%);
+  pointer-events: none;
+}
+.sang_detail__cover_tag {
+  position: absolute; z-index: 2; left: 14px; bottom: 14px;
+  font-size: 12px; color: #fff; display: flex; align-items: center; gap: 6px;
+}
+.sang_detail__aside .sang_btn { margin-top: 18px; }
+
+.sang_detail__head { display: flex; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+.sang_detail__title { font-size: clamp(28px, 4vw, 42px); font-weight: 900; letter-spacing: 2px; line-height: 1.2; }
+.sang_detail__author { color: var(--sang_text_2); font-size: 13px; margin-top: 8px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.sang_detail__author b { color: var(--sang_text); font-weight: 600; }
+.sang_detail__note { color: var(--sang_text_3); font-size: 12px; margin-top: 9px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+.sang_detail__stats {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+  margin: 24px 0;
+}
+.sang_detail__stat {
+  padding: 14px 16px; border-radius: 14px;
+  background: var(--sang_panel); border: 1px solid var(--sang_line);
+}
+.sang_detail__stat b { display: block; font-size: 20px; font-weight: 800; font-family: "Segoe UI", sans-serif; }
+.sang_detail__stat span { font-size: 11px; color: var(--sang_text_3); }
+.sang_detail__stat:first-child b { color: var(--sang_gold); }
+
+.sang_detail__actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
+.sang_detail__actions .sang_btn { min-width: 128px; }
+.sang_fav.sang_is_active { color: #ff9d8a; border-color: rgba(255, 92, 56, 0.6); background: var(--sang_primary_soft); }
+
+.sang_synopsis { position: relative; }
+.sang_synopsis p { color: var(--sang_text_2); line-height: 1.95; font-size: 14px; }
+.sang_synopsis.sang_is_clamped p {
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.sang_synopsis__toggle {
+  margin-top: 8px; display: inline-flex; align-items: center; gap: 4px;
+  font-size: 13px; color: var(--sang_primary);
+}
+
+.sang_block { margin-top: 26px; }
+.sang_block__head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+.sang_block__title { font-size: 19px; font-weight: 800; display: flex; align-items: center; gap: 9px; }
+.sang_block__title::before { content: ""; width: 3px; height: 17px; border-radius: 2px; background: var(--sang_primary); }
+.sang_block__count { font-size: 12px; color: var(--sang_text_3); }
+.sang_block__tools { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+.sang_sort_btn { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--sang_text_2); padding: 6px 10px; border-radius: 8px; border: 1px solid var(--sang_line); }
+.sang_sort_btn:hover { color: var(--sang_text); border-color: var(--sang_line_2); }
+
+.sang_chapters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.sang_chapter {
+  display: flex; align-items: center; gap: 10px;
+  padding: 11px 14px; border-radius: 10px;
+  background: var(--sang_panel_2); border: 1px solid transparent;
+  font-size: 13px; color: var(--sang_text_2); transition: 0.22s;
+}
+.sang_chapter:hover { color: var(--sang_text); border-color: var(--sang_line_2); transform: translateX(3px); }
+.sang_chapter__no { color: var(--sang_text_3); font-size: 12px; font-family: "Segoe UI", sans-serif; flex: none; }
+.sang_chapter__title { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sang_chapter__vip { font-size: 10px; color: var(--sang_gold); border: 1px solid rgba(255, 194, 71, 0.45); border-radius: 4px; padding: 0 4px; }
+.sang_chapter__date { font-size: 11px; color: var(--sang_text_3); flex: none; }
+
+/* 评论 */
+.sang_comment_form { display: grid; gap: 12px; margin-bottom: 20px; }
+.sang_rating { display: flex; align-items: center; gap: 6px; }
+.sang_rating__stars { display: flex; gap: 2px; }
+.sang_rating__star { color: var(--sang_text_3); transition: transform 0.15s, color 0.15s; }
+.sang_rating__star svg { width: 20px; height: 20px; }
+.sang_rating__star.sang_is_on { color: var(--sang_gold); }
+.sang_rating__star:hover { transform: scale(1.18); }
+.sang_rating__text { font-size: 12px; color: var(--sang_text_3); margin-left: 4px; }
+.sang_comment { display: flex; gap: 12px; padding: 18px 0; border-bottom: 1px solid var(--sang_line); }
+.sang_comment:last-child { border-bottom: 0; }
+.sang_comment__avatar { width: 40px; height: 40px; border-radius: 50%; flex: none; object-fit: cover; }
+.sang_comment__main { flex: 1; min-width: 0; }
+.sang_comment__top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.sang_comment__name { font-size: 13px; font-weight: 600; }
+.sang_comment__time { font-size: 11px; color: var(--sang_text_3); }
+.sang_comment__stars { margin-left: auto; display: flex; gap: 1px; color: var(--sang_gold); }
+.sang_comment__stars svg { width: 12px; height: 12px; }
+.sang_comment__text { font-size: 13px; color: var(--sang_text_2); margin-top: 6px; line-height: 1.8; }
+.sang_comment__foot { display: flex; align-items: center; gap: 16px; margin-top: 8px; font-size: 11px; color: var(--sang_text_3); }
+.sang_comment__like { display: inline-flex; align-items: center; gap: 4px; transition: color 0.2s; }
+.sang_comment__like:hover, .sang_comment__like.sang_is_on { color: var(--sang_primary); }
+.sang_comment__like svg { width: 13px; height: 13px; }
+
+.sang_related { margin-top: 54px; }
+
+/* ------------------------------------------------------------- 阅读页 */
+.sang_reader_body { background: #08090e; color: #f4f6fb; }
+.sang_reader_progress {
+  position: fixed; top: 0; left: 0; z-index: 150; height: 3px; width: 0;
+  background: linear-gradient(90deg, #ff8a3d, #ff2d55);
+  box-shadow: 0 0 14px rgba(255, 61, 87, 0.8);
+  transition: width 0.1s linear;
+}
+.sang_reader_top {
+  position: sticky; top: 0; z-index: 100;
+  background: #0a0c12; color: #f4f6fb;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.sang_reader_top .sang_iconbtn { color: #c8cdd9; background: #141824; border-color: rgba(255, 255, 255, 0.1); }
+.sang_reader_top .sang_iconbtn:hover { color: #fff; border-color: rgba(255, 255, 255, 0.28); }
+.sang_reader_top__inner { height: 60px; display: flex; align-items: center; gap: 14px; }
+.sang_reader_top__title { font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sang_reader_top__meta { font-size: 11px; color: var(--sang_text_3); }
+.sang_reader_top__tools { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.sang_reader_main { width: min(880px, 100%); margin: 0 auto; padding: 30px 18px 70px; }
+.sang_reader_head { text-align: center; margin-bottom: 26px; }
+.sang_reader_head h1 { font-size: 24px; font-weight: 800; letter-spacing: 1px; }
+.sang_reader_head p { color: var(--sang_text_3); font-size: 12px; margin-top: 6px; }
+.sang_reader_page {
+  position: relative; border-radius: 10px; overflow: hidden; margin-bottom: 14px;
+  background: #14161f; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.4);
+}
+.sang_reader_page img { width: 100%; display: block; }
+.sang_reader_page.sang_is_loading img { opacity: 0; }
+.sang_reader_page.sang_is_loading::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(100deg, #14161f 30%, #1e2230 50%, #14161f 70%);
+  background-size: 220% 100%; animation: sang_shimmer 1.4s linear infinite;
+}
+.sang_reader_nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 30px; }
+.sang_reader_nav .sang_btn { flex: 1; max-width: 220px; }
+.sang_reader_tip { text-align: center; color: var(--sang_text_3); font-size: 12px; margin-top: 20px; }
+
+.sang_reader_drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 160;
+  width: min(360px, 88vw); padding: 22px;
+  background: var(--sang_bg_2); border-left: 1px solid var(--sang_line);
+  transform: translateX(102%); transition: transform 0.4s var(--sang_ease);
+  overflow: auto;
+}
+.sang_reader_drawer.sang_is_open { transform: none; }
+.sang_reader_drawer__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.sang_reader_chapters { display: grid; gap: 6px; }
+.sang_reader_chapters a {
+  padding: 10px 12px; border-radius: 9px; font-size: 13px; color: var(--sang_text_2);
+  border: 1px solid transparent;
+}
+.sang_reader_chapters a:hover { background: var(--sang_panel_2); color: var(--sang_text); }
+.sang_reader_chapters a.sang_is_active { background: var(--sang_primary_soft); color: #ff9d8a; border-color: rgba(255, 92, 56, 0.3); }
+
+/* ------------------------------------------------------------- 排行榜 */
+.sang_rank_hero {
+  position: relative; overflow: hidden; margin-top: 26px;
+  padding: 38px 40px; border-radius: 24px;
+  background: linear-gradient(120deg, rgba(255, 92, 56, 0.2), rgba(124, 92, 255, 0.16) 55%, rgba(46, 230, 197, 0.1));
+  border: 1px solid var(--sang_line);
+}
+.sang_rank_hero::before {
+  content: ""; position: absolute; right: -80px; top: -120px; width: 360px; height: 360px;
+  border-radius: 50%; border: 40px solid rgba(255, 255, 255, 0.04);
+}
+.sang_rank_hero h1 { font-size: clamp(28px, 4vw, 40px); font-weight: 900; letter-spacing: 2px; }
+.sang_rank_hero p { color: var(--sang_text_2); margin-top: 8px; font-size: 13px; }
+.sang_rank_hero__badge {
+  display: inline-flex; align-items: center; gap: 6px; margin-bottom: 12px;
+  padding: 5px 12px; border-radius: 999px; font-size: 12px;
+  background: rgba(255, 194, 71, 0.14); color: var(--sang_gold);
+  border: 1px solid rgba(255, 194, 71, 0.3);
+}
+.sang_podium { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 34px 0 10px; align-items: end; }
+.sang_podium__item {
+  position: relative; text-align: center; padding: 24px 16px 20px;
+  border-radius: 20px; background: var(--sang_panel); border: 1px solid var(--sang_line);
+  transition: transform 0.35s var(--sang_ease), border-color 0.35s;
+}
+.sang_podium__item:hover { transform: translateY(-6px); border-color: var(--sang_line_2); }
+.sang_podium__item--first {
+  padding-top: 34px; padding-bottom: 30px;
+  background: linear-gradient(180deg, rgba(255, 194, 71, 0.16), var(--sang_panel) 62%);
+  border-color: rgba(255, 194, 71, 0.38);
+  box-shadow: 0 24px 60px rgba(255, 194, 71, 0.1);
+}
+.sang_podium__crown { position: absolute; top: -18px; left: 50%; transform: translateX(-50%); font-size: 30px; }
+.sang_podium__rank {
+  width: 34px; height: 34px; margin: 0 auto 12px; border-radius: 50%;
+  display: grid; place-items: center; font-weight: 900; font-family: "Segoe UI", sans-serif;
+  background: var(--sang_panel_3); color: var(--sang_text_2);
+}
+.sang_podium__item--first .sang_podium__rank { background: linear-gradient(140deg, #ffe08a, #ffb52e); color: #2a1a00; }
+.sang_podium__item:nth-child(2) .sang_podium__rank { background: linear-gradient(140deg, #eef3fb, #b9c4d4); color: #232b39; }
+.sang_podium__item:nth-child(3) .sang_podium__rank { background: linear-gradient(140deg, #f3c39a, #c98046); color: #2a1606; }
+.sang_podium__cover { width: 96px; height: 126px; border-radius: 12px; object-fit: cover; margin: 0 auto 12px; box-shadow: 0 12px 26px rgba(0, 0, 0, 0.3); }
+.sang_podium__title { font-weight: 700; font-size: 15px; }
+.sang_podium__meta { font-size: 11px; color: var(--sang_text_3); margin-top: 4px; }
+.sang_podium__ticket { margin-top: 10px; font-size: 12px; color: var(--sang_primary); font-weight: 700; }
+
+.sang_rank_board { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+.sang_rank_panel { padding: 8px; border-radius: 20px; background: var(--sang_panel); border: 1px solid var(--sang_line); }
+.sang_rank_panel .sang_rank_list { padding: 6px; }
+
+/* ------------------------------------------------------------- 搜索页 */
+.sang_search_hero { padding: 48px 0 8px; text-align: center; }
+.sang_search_hero h1 { font-size: clamp(26px, 4vw, 38px); font-weight: 900; letter-spacing: 1px; }
+.sang_search_hero p { color: var(--sang_text_3); font-size: 13px; margin-top: 6px; }
+.sang_search_big {
+  max-width: 660px; margin: 26px auto 0; height: 56px;
+  display: flex; align-items: center; gap: 10px; padding: 0 8px 0 20px;
+  border-radius: 999px; border: 1px solid var(--sang_line_2); background: var(--sang_panel);
+  transition: box-shadow 0.25s, border-color 0.25s;
+}
+.sang_search_big:focus-within { border-color: rgba(255, 92, 56, 0.6); box-shadow: 0 0 0 5px var(--sang_primary_soft); }
+.sang_search_big input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font-size: 15px; }
+.sang_search_big button { height: 42px; padding: 0 22px; border-radius: 999px; color: #fff; font-size: 14px; font-weight: 600; background: linear-gradient(120deg, #ff7a3d, #ff2d55); }
+.sang_hot { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.sang_history { max-width: 660px; margin: 18px auto 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--sang_text_3); }
+.sang_history button { font-size: 12px; color: var(--sang_text_2); padding: 3px 10px; border-radius: 999px; background: var(--sang_panel_2); }
+.sang_history button:hover { color: var(--sang_primary); }
+
+/* ------------------------------------------------------------- 我的 */
+.sang_profile {
+  position: relative; overflow: hidden; display: flex; align-items: center; gap: 24px;
+  margin-top: 26px; padding: 32px 34px; border-radius: 24px;
+  background: linear-gradient(120deg, rgba(255, 92, 56, 0.22), rgba(124, 92, 255, 0.16) 60%, var(--sang_panel));
+  border: 1px solid var(--sang_line); flex-wrap: wrap;
+}
+.sang_profile::after {
+  content: ""; position: absolute; right: -60px; top: -100px; width: 300px; height: 300px;
+  border-radius: 50%; border: 36px solid rgba(255, 255, 255, 0.05);
+  pointer-events: none;
+}
+.sang_profile__avatar_wrap { position: relative; flex: none; }
+.sang_profile__avatar { width: 96px; height: 96px; border-radius: 26px; object-fit: cover; border: 2px solid rgba(255, 255, 255, 0.25); }
+.sang_profile__lv {
+  position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%);
+  padding: 2px 10px; border-radius: 999px; font-size: 10px; font-weight: 700;
+  color: #2a1a00; background: linear-gradient(120deg, #ffe08a, #ffb52e);
+  white-space: nowrap;
+}
+.sang_profile__main { min-width: 200px; flex: 1; position: relative; z-index: 1; }
+.sang_profile__name { display: flex; align-items: center; gap: 10px; font-size: 24px; font-weight: 800; flex-wrap: wrap; }
+.sang_profile__sign { color: var(--sang_text_2); font-size: 13px; margin-top: 6px; }
+.sang_profile__tags { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.sang_profile__stats { display: flex; gap: 30px; position: relative; z-index: 1; }
+.sang_profile__stat b { display: block; font-size: 24px; font-weight: 800; font-family: "Segoe UI", sans-serif; }
+.sang_profile__stat span { font-size: 11px; color: var(--sang_text_3); }
+.sang_exp { margin-top: 14px; max-width: 320px; }
+.sang_exp__bar { height: 6px; border-radius: 99px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+.sang_exp__in { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #ff8a3d, #ff2d55); }
+.sang_exp__text { font-size: 11px; color: var(--sang_text_3); margin-top: 5px; display: flex; justify-content: space-between; }
+
+.sang_tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--sang_line); margin: 32px 0 22px; }
+.sang_tab {
+  position: relative; padding: 12px 20px; font-size: 15px; color: var(--sang_text_3);
+  display: inline-flex; align-items: center; gap: 7px; transition: color 0.25s;
+}
+.sang_tab:hover { color: var(--sang_text_2); }
+.sang_tab.sang_is_active { color: var(--sang_text); font-weight: 600; }
+.sang_tab.sang_is_active::after {
+  content: ""; position: absolute; left: 18px; right: 18px; bottom: -1px; height: 2px;
+  background: linear-gradient(90deg, #ff7a3d, #ff2d55); border-radius: 2px;
+}
+.sang_tab__num { font-size: 11px; padding: 0 6px; border-radius: 999px; background: var(--sang_panel_2); color: var(--sang_text_3); }
+.sang_pane { display: none; }
+.sang_pane.sang_is_active { display: block; animation: sang_fade 0.35s var(--sang_ease); }
+@keyframes sang_fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.sang_list_row {
+  display: flex; align-items: center; gap: 16px; padding: 14px;
+  border-radius: 14px; border: 1px solid var(--sang_line);
+  background: var(--sang_panel); margin-bottom: 10px; transition: 0.25s;
+}
+.sang_list_row:hover { border-color: var(--sang_line_2); transform: translateX(3px); }
+.sang_list_row img { width: 54px; height: 72px; border-radius: 8px; object-fit: cover; flex: none; }
+.sang_list_row__info { flex: 1; min-width: 0; }
+.sang_list_row__title { font-size: 15px; font-weight: 600; }
+.sang_list_row__meta { font-size: 12px; color: var(--sang_text_3); margin-top: 4px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.sang_list_row__tools { display: flex; gap: 8px; flex: none; }
+
+.sang_setting_row {
+  display: flex; align-items: center; gap: 20px; padding: 18px 0;
+  border-bottom: 1px solid var(--sang_line); flex-wrap: wrap;
+}
+.sang_setting_row:last-child { border-bottom: 0; }
+.sang_setting_row__label { width: 140px; flex: none; font-size: 13px; color: var(--sang_text_2); }
+.sang_setting_row__body { flex: 1; min-width: 220px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.sang_setting_row__body .sang_input { max-width: 320px; }
+
+.sang_avatar_picker { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.sang_avatar_picker img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 2px solid var(--sang_line_2); }
+.sang_upload_btn { position: relative; overflow: hidden; }
+.sang_upload_btn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+
+/* ------------------------------------------------------------- 后台管理 */
+.sang_admin { display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: calc(100vh - var(--sang_header_h)); }
+.sang_admin__side {
+  border-right: 1px solid var(--sang_line); padding: 26px 14px;
+  position: sticky; top: var(--sang_header_h); height: calc(100vh - var(--sang_header_h));
+  overflow: auto;
+}
+.sang_admin__brand { padding: 0 10px 18px; font-size: 12px; letter-spacing: 2px; color: var(--sang_text_3); text-transform: uppercase; }
+.sang_admin__nav { display: grid; gap: 4px; }
+.sang_admin__link {
+  display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 10px;
+  color: var(--sang_text_2); font-size: 13px; transition: 0.22s;
+}
+.sang_admin__link:hover { background: var(--sang_panel_2); color: var(--sang_text); }
+.sang_admin__link.sang_is_active { background: var(--sang_primary_soft); color: #ff9d8a; }
+.sang_admin__link svg { width: 17px; height: 17px; }
+.sang_admin__foot { margin-top: 28px; padding: 14px; border-radius: 12px; background: var(--sang_panel); border: 1px solid var(--sang_line); font-size: 12px; color: var(--sang_text_3); }
+.sang_admin__main { padding: 30px 34px 60px; min-width: 0; }
+.sang_admin__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+.sang_admin__head h1 { font-size: 26px; font-weight: 800; }
+.sang_admin__head p { color: var(--sang_text_3); font-size: 12px; margin-top: 4px; }
+.sang_admin__section { display: none; }
+.sang_admin__section.sang_is_active { display: block; animation: sang_fade 0.35s var(--sang_ease); }
+
+.sang_stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 22px; }
+.sang_stat {
+  padding: 18px; border-radius: 16px; background: var(--sang_panel); border: 1px solid var(--sang_line);
+  position: relative; overflow: hidden;
+}
+.sang_stat__label { font-size: 12px; color: var(--sang_text_3); display: flex; align-items: center; gap: 6px; }
+.sang_stat__value { font-size: 26px; font-weight: 800; font-family: "Segoe UI", sans-serif; margin-top: 8px; }
+.sang_stat__delta { font-size: 11px; margin-top: 4px; display: inline-flex; align-items: center; gap: 3px; }
+.sang_stat__delta--up { color: var(--sang_accent); }
+.sang_stat__delta--down { color: #ff7a7a; }
+.sang_stat__icon { position: absolute; right: 14px; top: 14px; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--sang_panel_2); color: var(--sang_primary); }
+
+.sang_admin_grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px; }
+.sang_admin_card { padding: 20px; border-radius: 16px; background: var(--sang_panel); border: 1px solid var(--sang_line); min-width: 0; }
+.sang_admin_card__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+.sang_admin_card__head h3 { font-size: 15px; font-weight: 700; }
+.sang_admin_card__head span { font-size: 11px; color: var(--sang_text_3); }
+.sang_chart { display: flex; align-items: flex-end; gap: 12px; height: 190px; padding-top: 14px; }
+.sang_chart__col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; height: 100%; justify-content: flex-end; }
+.sang_chart__bar { width: 100%; max-width: 34px; border-radius: 7px 7px 3px 3px; background: linear-gradient(180deg, #ff7a3d, rgba(255, 45, 85, 0.25)); transition: height 0.8s var(--sang_ease); }
+.sang_chart__col:nth-child(2n) .sang_chart__bar { background: linear-gradient(180deg, #7c5cff, rgba(124, 92, 255, 0.2)); }
+.sang_chart__label { font-size: 11px; color: var(--sang_text_3); }
+.sang_chart__value { font-size: 10px; color: var(--sang_text_3); }
+
+.sang_table_wrap { overflow-x: auto; border-radius: 14px; border: 1px solid var(--sang_line); }
+.sang_table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 720px; }
+.sang_table th {
+  text-align: left; padding: 12px 14px; font-size: 12px; font-weight: 600;
+  color: var(--sang_text_3); background: var(--sang_panel_2); white-space: nowrap;
+}
+.sang_table td { padding: 10px 14px; border-top: 1px solid var(--sang_line); vertical-align: middle; }
+.sang_table tr:hover td { background: var(--sang_panel_2); }
+.sang_table__comic { display: flex; align-items: center; gap: 10px; min-width: 170px; }
+.sang_table__comic img { width: 36px; height: 48px; border-radius: 6px; object-fit: cover; }
+.sang_table__comic b { font-size: 13px; font-weight: 600; display: block; }
+.sang_table__comic span { font-size: 11px; color: var(--sang_text_3); }
+.sang_table__ops { display: flex; gap: 6px; }
+.sang_table__ops button { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; color: var(--sang_text_3); border: 1px solid var(--sang_line); transition: 0.2s; }
+.sang_table__ops button:hover { color: var(--sang_primary); border-color: var(--sang_primary); }
+.sang_table__ops button svg { width: 15px; height: 15px; }
+.sang_status { font-size: 11px; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.sang_status--on { color: var(--sang_accent); background: rgba(46, 230, 197, 0.12); }
+.sang_status--end { color: var(--sang_text_3); background: var(--sang_panel_3); }
+.sang_table_tools { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+.sang_table_tools .sang_input { max-width: 240px; height: 38px; font-size: 13px; }
+.sang_table_tools .sang_select { max-width: 130px; height: 38px; font-size: 12px; background-position: calc(100% - 16px) 16px, calc(100% - 11px) 16px; }
+
+/* ------------------------------------------------------------- 登录 */
+.sang_login { display: grid; grid-template-columns: 1.05fr 1fr; min-height: calc(100vh - var(--sang_header_h) - 120px); margin: 26px 0 40px; border-radius: 24px; overflow: hidden; border: 1px solid var(--sang_line); }
+.sang_login__art {
+  position: relative; padding: 46px; display: flex; flex-direction: column; justify-content: flex-end;
+  background:
+    radial-gradient(600px 300px at 80% 10%, rgba(46, 230, 197, 0.25), transparent 60%),
+    linear-gradient(150deg, #171129, #0d1220 55%, #1b0d10);
+  overflow: hidden;
+}
+.sang_login__art::before, .sang_login__art::after {
+  content: ""; position: absolute; border-radius: 50%;
+}
+.sang_login__art::before { width: 340px; height: 340px; right: -60px; top: -60px; border: 48px solid rgba(255, 92, 56, 0.16); }
+.sang_login__art::after { width: 220px; height: 220px; left: 10%; top: 16%; background: radial-gradient(circle, rgba(124, 92, 255, 0.35), transparent 68%); }
+.sang_login__art h2 { position: relative; z-index: 1; font-size: clamp(28px, 3vw, 40px); font-weight: 900; line-height: 1.25; letter-spacing: 2px; }
+.sang_login__art h2 em { font-style: normal; background: linear-gradient(120deg, #ffb07a, #ff2d55); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sang_login__art p { position: relative; z-index: 1; color: rgba(255, 255, 255, 0.55); font-size: 13px; margin-top: 14px; max-width: 380px; }
+.sang_login__art_badges { position: relative; z-index: 1; display: flex; gap: 10px; margin-top: 26px; flex-wrap: wrap; }
+.sang_login__art_badges span { font-size: 11px; color: rgba(255, 255, 255, 0.7); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 999px; padding: 5px 12px; backdrop-filter: blur(6px); }
+.sang_login__form { padding: 46px; background: var(--sang_bg_2); display: flex; flex-direction: column; justify-content: center; }
+.sang_login__tabs { display: flex; gap: 24px; margin-bottom: 28px; border-bottom: 1px solid var(--sang_line); }
+.sang_login__tab { padding-bottom: 12px; font-size: 18px; font-weight: 700; color: var(--sang_text_3); position: relative; }
+.sang_login__tab.sang_is_active { color: var(--sang_text); }
+.sang_login__tab.sang_is_active::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: linear-gradient(90deg, #ff7a3d, #ff2d55); }
+.sang_login__pane { display: none; }
+.sang_login__pane.sang_is_active { display: block; animation: sang_fade 0.3s var(--sang_ease); }
+.sang_login__form .sang_field { margin-bottom: 16px; }
+.sang_login__input_wrap { position: relative; }
+.sang_login__input_wrap .sang_input { padding-right: 46px; height: 48px; }
+.sang_login__eye { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; display: grid; place-items: center; color: var(--sang_text_3); border-radius: 8px; }
+.sang_login__eye:hover { color: var(--sang_text); }
+.sang_login__row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 4px 0 22px; font-size: 12px; color: var(--sang_text_3); flex-wrap: wrap; }
+.sang_check { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; }
+.sang_check input { width: 15px; height: 15px; accent-color: var(--sang_primary); }
+.sang_login__row a { color: var(--sang_primary); }
+.sang_login__divider { display: flex; align-items: center; gap: 12px; margin: 22px 0; font-size: 11px; color: var(--sang_text_3); }
+.sang_login__divider::before, .sang_login__divider::after { content: ""; flex: 1; height: 1px; background: var(--sang_line); }
+.sang_login__demo { font-size: 12px; color: var(--sang_text_3); text-align: center; margin-top: 16px; }
+
+/* ------------------------------------------------------------- 排行榜布局 */
+.sang_rank_layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; }
+.sang_podium__item:nth-child(1) { order: 2; }
+.sang_podium__item:nth-child(2) { order: 1; }
+.sang_podium__item:nth-child(3) { order: 3; }
+.sang_podium__crown { color: var(--sang_gold); display: grid; place-items: center; filter: drop-shadow(0 6px 14px rgba(255, 194, 71, 0.45)); }
+.sang_podium__crown svg { width: 28px; height: 28px; }
+
+/* ------------------------------------------------------------- 搜索联想 */
+.sang_search_wrap { position: relative; max-width: 660px; margin: 26px auto 0; }
+.sang_search_wrap .sang_search_big { margin: 0; }
+.sang_search_suggest {
+  position: absolute; z-index: 40; left: 0; right: 0; top: calc(100% + 10px);
+  padding: 8px; border-radius: 16px; text-align: left;
+  background: var(--sang_bg_2); border: 1px solid var(--sang_line_2);
+  box-shadow: var(--sang_shadow);
+}
+.sang_search_suggest__item { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 10px; }
+.sang_search_suggest__item:hover { background: var(--sang_panel_2); }
+.sang_search_suggest__item img { width: 36px; height: 46px; border-radius: 6px; object-fit: cover; flex: none; }
+.sang_search_suggest__item b { display: block; font-size: 13px; font-weight: 600; }
+.sang_search_suggest__item small { display: block; font-size: 11px; color: var(--sang_text_3); }
+.sang_search_suggest__empty { padding: 16px; font-size: 12px; color: var(--sang_text_3); text-align: center; }
+
+/* ------------------------------------------------------------- 后台表单 */
+.sang_form_grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.sang_form_grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+
+/* ------------------------------------------------------------- 响应式 */
+@media (max-width: 1080px) {
+  .sang_detail { grid-template-columns: 260px minmax(0, 1fr); gap: 28px; }
+  .sang_admin { grid-template-columns: 200px minmax(0, 1fr); }
+  .sang_stats { grid-template-columns: repeat(2, 1fr); }
+  .sang_admin_grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 960px) {
+  .sang_rank_layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 820px) {
+  .sang_detail { grid-template-columns: 1fr; }
+  .sang_detail__aside { position: static; display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap; }
+  .sang_detail__cover { width: 180px; flex: none; }
+  .sang_detail__aside .sang_btn { flex: 1; }
+  .sang_detail__stats { grid-template-columns: repeat(2, 1fr); }
+  .sang_chapters { grid-template-columns: 1fr; }
+  .sang_admin { grid-template-columns: 1fr; }
+  .sang_admin__side { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--sang_line); padding: 16px; }
+  .sang_admin__brand, .sang_admin__foot { display: none; }
+  .sang_admin__nav { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+  .sang_admin__link { white-space: nowrap; }
+  .sang_admin__main { padding: 22px 18px 50px; }
+  .sang_login { grid-template-columns: 1fr; }
+  .sang_login__art { display: none; }
+  .sang_login__form { padding: 30px 22px; }
+}
+@media (max-width: 640px) {
+  .sang_podium { grid-template-columns: 1fr; gap: 12px; }
+  .sang_podium__item--first { order: -1; }
+  .sang_podium__cover { width: 80px; height: 106px; }
+  .sang_profile { padding: 22px; gap: 16px; }
+  .sang_profile__stats { width: 100%; justify-content: space-between; gap: 12px; }
+  .sang_profile__stat b { font-size: 20px; }
+  .sang_tabs { overflow-x: auto; }
+  .sang_tab { white-space: nowrap; padding: 12px 14px; font-size: 14px; }
+  .sang_filter { padding: 16px; }
+  .sang_filter__row { flex-direction: column; gap: 8px; }
+  .sang_filter__label { padding-top: 0; }
+  .sang_detail__cover { width: 140px; }
+  .sang_reader_main { padding: 20px 10px 50px; }
+  .sang_stats { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .sang_stat { padding: 14px; }
+  .sang_stat__value { font-size: 22px; }
+  .sang_setting_row__label { width: 100%; }
+  .sang_form_grid2, .sang_form_grid3 { grid-template-columns: 1fr; }
+  .sang_search_wrap { margin-top: 18px; }
+}

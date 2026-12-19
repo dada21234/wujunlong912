@@ -1,0 +1,40 @@
+.icon {
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.15em;
+  fill: currentColor;
+  overflow: hidden;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+.tab-nav{
+    display: flex;
+    justify-content: space-around;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 0 20px;
+    background-color: white;
+    height: 50px;
+    border-top: 2px solid #ccc;
+}
+.tab-item{
+    flex: 1;
+    display: column;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #666;    
+}
+.tab-item.svg{
+    font-size: 24px;
+    margin: 5px;
+
+}
+.tab-item.active{
+    color:red;
+}

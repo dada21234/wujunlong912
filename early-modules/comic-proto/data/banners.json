@@ -1,0 +1,32 @@
+[
+  {
+    "id": "b1",
+    "comicId": "c01",
+    "tag": "独家连载",
+    "title": "斗破苍穹",
+    "subtitle": "三年之约，炎帝归来",
+    "desc": "异火焚天，斗气化翼。全新篇章「中州风云」每周五准时更新。",
+    "image": "assets/img/banner/b1.svg",
+    "accent": "#ff6b35"
+  },
+  {
+    "id": "b2",
+    "comicId": "c02",
+    "tag": "人气TOP1",
+    "title": "一人之下",
+    "subtitle": "异人世界，藏于市井",
+    "desc": "炁体源流的真相浮出水面，张楚岚与冯宝宝踏上新的追查之路。",
+    "image": "assets/img/banner/b2.svg",
+    "accent": "#2ee6c5"
+  },
+  {
+    "id": "b3",
+    "comicId": "c03",
+    "tag": "口碑神作",
+    "title": "狐妖小红娘",
+    "subtitle": "万水千山，与你同看",
+    "desc": "红线千年不断，涂山苏苏与白月初的前世今生迎来最终章。",
+    "image": "assets/img/banner/b3.svg",
+    "accent": "#ff9ec0"
+  }
+]

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>腾讯动漫 · 作品分类 | 20010109112 吴君龙</title>
+  <meta name="description" content="按题材、状态与热度筛选腾讯动漫风格仿站的全部作品。">
+  <meta name="theme-color" content="#07080d">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <script>document.documentElement.dataset.theme = localStorage.getItem('sang_theme') || 'dark';</script>
+</head>
+<body data-page="category">
+  <div data-sang-header></div>
+
+  <main id="sang_main" class="sang_page">
+    <div class="sang_container">
+      <div class="sang_page_head">
+        <div>
+          <nav class="sang_crumb" aria-label="面包屑">
+            <a href="index.html">首页</a>
+            <svg class="sang_icon"><use href="assets/img/icons.svg#i-arrow-right"></use></svg>
+            <span>作品分类</span>
+          </nav>
+          <h1>找到你的下一部心头好</h1>
+          <p>热血、玄幻、恋爱、搞笑……按口味慢慢挑，总有一部适合今晚。</p>
+        </div>
+        <div class="sang_result_bar__tools">
+          <a class="sang_btn sang_btn--ghost sang_btn--sm" href="ranking.html">
+            <svg class="sang_icon sang_icon--sm"><use href="assets/img/icons.svg#i-trophy"></use></svg>
+            看看榜单
+          </a>
+        </div>
+      </div>
+
+      <section class="sang_filter" aria-label="筛选条件">
+        <div class="sang_filter__row">
+          <span class="sang_filter__label">题材</span>
+          <div class="sang_chips" id="sang_cat_chips"></div>
+        </div>
+        <div class="sang_filter__row">
+          <span class="sang_filter__label">状态</span>
+          <div class="sang_chips" id="sang_status_chips">
+            <button class="sang_chip sang_is_active" type="button" data-status="全部">全部</button>
+            <button class="sang_chip" type="button" data-status="连载">连载中</button>
+            <button class="sang_chip" type="button" data-status="完结">已完结</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="sang_result_bar">
+        <span>共找到 <b id="sang_result_count">0</b> 部作品</span>
+        <div class="sang_result_bar__tools">
+          <label class="sang_result_bar__tools" for="sang_sort">
+            <span>排序</span>
+            <select class="sang_select" id="sang_sort">
+              <option value="popular">人气最高</option>
+              <option value="rating">评分最高</option>
+              <option value="ticket">月票最多</option>
+              <option value="update">最近更新</option>
+              <option value="new">最新上架</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="sang_grid" id="sang_category_grid" aria-live="polite"></div>
+      <div id="sang_category_more"></div>
+    </div>
+  </main>
+
+  <div data-sang-footer></div>
+
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/category.js"></script>
+</body>
+</html>

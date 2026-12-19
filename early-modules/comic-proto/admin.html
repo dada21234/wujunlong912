@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>腾讯动漫 · 后台管理 | 24001010192 吴君龙</title>
+  <meta name="description" content="腾讯动漫风格仿站后台管理：数据概览、作品管理、评论管理与系统设置。">
+  <meta name="theme-color" content="#07080d">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <script>document.documentElement.dataset.theme = localStorage.getItem('sang_theme') || 'dark';</script>
+</head>
+<body data-page="admin">
+  <div data-sang-header></div>
+
+  <main id="sang_main" class="sang_admin">
+    <aside class="sang_admin__side">
+      <p class="sang_admin__brand">Content Studio</p>
+      <nav class="sang_admin__nav" id="sang_admin_nav" aria-label="后台导航">
+        <button class="sang_admin__link sang_is_active" type="button" data-section="sang_section_dashboard">
+          <svg class="sang_icon"><use href="assets/img/icons.svg#i-chart"></use></svg>数据概览
+        </button>
+        <button class="sang_admin__link" type="button" data-section="sang_section_comics">
+          <svg class="sang_icon"><use href="assets/img/icons.svg#i-layers"></use></svg>作品管理
+        </button>
+        <button class="sang_admin__link" type="button" data-section="sang_section_comments">
+          <svg class="sang_icon"><use href="assets/img/icons.svg#i-message"></use></svg>评论管理
+        </button>
+        <button class="sang_admin__link" type="button" data-section="sang_section_settings">
+          <svg class="sang_icon"><use href="assets/img/icons.svg#i-settings"></use></svg>系统设置
+        </button>
+      </nav>
+      <div class="sang_admin__foot">
+        <p style="color:var(--sang_text_2);font-weight:600;margin-bottom:4px">2026001 殇</p>
+        <p>高级网页设计 I · 课程作业</p>
+        <p style="margin-top:8px">数据来源：本地 Mock 接口</p>
+      </div>
+    </aside>
+
+    <div class="sang_admin__main">
+      <div class="sang_admin__head">
+        <div>
+          <h1>内容管理后台</h1>
+          <p>管理作品、评论与站点配置，所有修改保存在浏览器本地。</p>
+        </div>
+        <a class="sang_btn sang_btn--ghost sang_btn--sm" href="index.html">
+          <svg class="sang_icon sang_icon--sm"><use href="assets/img/icons.svg#i-home"></use></svg>
+          返回前台
+        </a>
+      </div>
+
+      <section class="sang_admin__section sang_is_active" id="sang_section_dashboard">
+        <div class="sang_stats" id="sang_admin_stats"></div>
+
+        <div class="sang_admin_grid">
+          <div class="sang_admin_card">
+            <div class="sang_admin_card__head">
+              <h3>近 7 日阅读趋势</h3>
+              <span>单位：万次</span>
+            </div>
+            <div class="sang_chart" id="sang_admin_chart"></div>
+          </div>
+          <div class="sang_admin_card">
+            <div class="sang_admin_card__head">
+              <h3>分类作品占比</h3>
+              <span>Top 5</span>
+            </div>
+            <div id="sang_admin_cats" style="display:grid;gap:14px"></div>
+          </div>
+        </div>
+
+        <div class="sang_admin_card" style="margin-top:16px">
+          <div class="sang_admin_card__head">
+            <h3>人气作品 TOP 5</h3>
+            <button class="sang_btn sang_btn--ghost sang_btn--sm" type="button" id="sang_goto_comics">去管理</button>
+          </div>
+          <div class="sang_table_wrap">
+            <table class="sang_table">
+              <thead><tr><th>作品</th><th>分类</th><th>状态</th><th>人气</th><th>评分</th></tr></thead>
+              <tbody id="sang_admin_top"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="sang_admin__section" id="sang_section_comics">
+        <div class="sang_admin_card">
+          <div class="sang_table_tools">
+            <input class="sang_input" id="sang_admin_search" type="search" placeholder="搜索作品名称 / 作者" aria-label="搜索作品">
+            <select class="sang_select" id="sang_admin_filter" aria-label="按状态筛选">
+              <option value="全部">全部状态</option>
+              <option value="连载">连载中</option>
+              <option value="完结">已完结</option>
+            </select>
+            <span class="sang_tip" id="sang_admin_count"></span>
+            <button class="sang_btn sang_btn--primary sang_btn--sm" type="button" id="sang_admin_add" style="margin-left:auto">
+              <svg class="sang_icon sang_icon--sm"><use href="assets/img/icons.svg#i-plus"></use></svg>
+              新增作品
+            </button>
+          </div>
+          <div class="sang_table_wrap">
+            <table class="sang_table">
+              <thead>
+                <tr><th>作品</th><th>分类</th><th>状态</th><th>章节</th><th>人气</th><th>评分</th><th>操作</th></tr>
+              </thead>
+              <tbody id="sang_admin_tbody"></tbody>
+            </table>
+          </div>
+          <div class="sang_pager" id="sang_admin_pager"></div>
+        </div>
+      </section>
+
+      <section class="sang_admin__section" id="sang_section_comments">
+        <div class="sang_admin_card">
+          <div class="sang_admin_card__head">
+            <h3>最新评论</h3>
+            <span id="sang_admin_comment_count"></span>
+          </div>
+          <div id="sang_admin_comments"></div>
+        </div>
+      </section>
+
+      <section class="sang_admin__section" id="sang_section_settings">
+        <div class="sang_admin_card" style="max-width:760px">
+          <div class="sang_admin_card__head"><h3>站点配置</h3><span>修改后请保存</span></div>
+          <div class="sang_setting_row">
+            <label class="sang_setting_row__label" for="sang_site_name">站点名称</label>
+            <div class="sang_setting_row__body"><input class="sang_input" id="sang_site_name" value="腾讯动漫（课程仿站）"></div>
+          </div>
+          <div class="sang_setting_row">
+            <label class="sang_setting_row__label" for="sang_site_slogan">站点标语</label>
+            <div class="sang_setting_row__body"><input class="sang_input" id="sang_site_slogan" value="每一页，都有热血在燃烧"></div>
+          </div>
+          <div class="sang_setting_row">
+            <span class="sang_setting_row__label">首页轮播</span>
+            <div class="sang_setting_row__body">
+              <button class="sang_chip sang_is_active" type="button" data-toggle="autoplay">自动播放</button>
+              <button class="sang_chip sang_is_active" type="button" data-toggle="arrow">显示箭头</button>
+            </div>
+          </div>
+          <div class="sang_setting_row">
+            <span class="sang_setting_row__label">评论管理</span>
+            <div class="sang_setting_row__body">
+              <button class="sang_chip sang_is_active" type="button" data-toggle="audit">开启审核</button>
+              <button class="sang_chip" type="button" data-toggle="guest">允许游客评论</button>
+            </div>
+          </div>
+          <div style="display:flex;gap:12px;margin-top:24px">
+            <button class="sang_btn sang_btn--primary" type="button" id="sang_admin_save">保存配置</button>
+            <button class="sang_btn sang_btn--ghost" type="button" id="sang_admin_reload">恢复默认数据</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div data-sang-footer></div>
+
+  <div class="sang_modal" id="sang_admin_modal">
+    <div class="sang_modal__dialog" role="dialog" aria-modal="true" aria-labelledby="sang_comic_modal_title">
+      <div class="sang_modal__head">
+        <h3 class="sang_modal__title" id="sang_comic_modal_title">新增作品</h3>
+        <button class="sang_iconbtn sang_iconbtn--plain" type="button" id="sang_modal_close" aria-label="关闭">
+          <svg class="sang_icon"><use href="assets/img/icons.svg#i-close"></use></svg>
+        </button>
+      </div>
+      <form id="sang_comic_form" style="display:grid;gap:14px">
+        <input type="hidden" id="sang_form_id">
+        <div class="sang_field">
+          <label class="sang_label" for="sang_form_title">作品名称</label>
+          <input class="sang_input" id="sang_form_title" maxlength="20" placeholder="例如：斗破苍穹" required>
+        </div>
+        <div class="sang_form_grid2">
+          <div class="sang_field">
+            <label class="sang_label" for="sang_form_author">作者</label>
+            <input class="sang_input" id="sang_form_author" maxlength="16" placeholder="作者名" required>
+          </div>
+          <div class="sang_field">
+            <label class="sang_label" for="sang_form_category">分类</label>
+            <select class="sang_select" id="sang_form_category">
+              <option>热血</option><option>玄幻</option><option>恋爱</option><option>古风</option>
+              <option>搞笑</option><option>都市</option><option>仙侠</option><option>科幻</option>
+              <option>悬疑</option><option>奇幻</option>
+            </select>
+          </div>
+        </div>
+        <div class="sang_form_grid3">
+          <div class="sang_field">
+            <label class="sang_label" for="sang_form_status">状态</label>
+            <select class="sang_select" id="sang_form_status"><option>连载</option><option>完结</option></select>
+          </div>
+          <div class="sang_field">
+            <label class="sang_label" for="sang_form_rating">评分</label>
+            <input class="sang_input" id="sang_form_rating" type="number" min="0" max="10" step="0.1" value="9.0">
+          </div>
+          <div class="sang_field">
+            <label class="sang_label" for="sang_form_chapters">章节数</label>
+            <input class="sang_input" id="sang_form_chapters" type="number" min="1" value="100">
+          </div>
+        </div>
+        <div class="sang_field">
+          <label class="sang_label" for="sang_form_desc">作品简介</label>
+          <textarea class="sang_textarea" id="sang_form_desc" maxlength="160" placeholder="一句话介绍作品亮点"></textarea>
+        </div>
+        <div class="sang_modal__foot">
+          <button class="sang_btn sang_btn--ghost" type="button" id="sang_modal_cancel">取消</button>
+          <button class="sang_btn sang_btn--primary" type="submit">保存作品</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>

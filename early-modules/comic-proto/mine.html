@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>腾讯动漫 · 个人中心 | 23001010912 吴君龙</title>
+  <meta name="description" content="个人中心：我的收藏、阅读历史与账号设置。">
+  <meta name="theme-color" content="#07080d">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <script>document.documentElement.dataset.theme = localStorage.getItem('sang_theme') || 'dark';</script>
+</head>
+<body data-page="mine">
+  <div data-sang-header></div>
+
+  <main id="sang_main" class="sang_page">
+    <div class="sang_container">
+      <section class="sang_profile">
+        <div class="sang_profile__avatar_wrap">
+          <img class="sang_profile__avatar" id="sang_profile_avatar" src="assets/img/avatar/a1.svg" alt="用户头像">
+          <span class="sang_profile__lv" id="sang_profile_lv">Lv.8</span>
+        </div>
+        <div class="sang_profile__main">
+          <h1 class="sang_profile__name">
+            <span id="sang_profile_name">吴君龙</span>
+            <span class="sang_vip" id="sang_profile_vip">年度会员</span>
+          </h1>
+          <p class="sang_profile__sign" id="sang_profile_sign">愿每一次翻页，都遇见热血。</p>
+          <div class="sang_profile__tags">
+            <span class="sang_tag" id="sang_profile_level">资深追漫人</span>
+            <span class="sang_tag">学号 24001010912</span>
+            <span class="sang_tag" id="sang_profile_join">加入 47 天</span>
+          </div>
+          <div class="sang_exp">
+            <div class="sang_exp__bar"><div class="sang_exp__in" id="sang_exp_in" style="width:0"></div></div>
+            <div class="sang_exp__text"><span>成长值</span><span id="sang_exp_text">720 / 1000</span></div>
+          </div>
+        </div>
+        <div class="sang_profile__stats">
+          <div class="sang_profile__stat"><b id="sang_stat_read">0</b><span>累计阅读</span></div>
+          <div class="sang_profile__stat"><b id="sang_stat_fav">0</b><span>我的收藏</span></div>
+          <div class="sang_profile__stat"><b id="sang_stat_comment">0</b><span>发表评论</span></div>
+        </div>
+      </section>
+
+      <div class="sang_tabs" id="sang_mine_tabs" role="tablist" aria-label="个人中心分页">
+        <button class="sang_tab sang_is_active" type="button" data-pane="sang_pane_fav" role="tab" aria-selected="true">
+          我的收藏 <span class="sang_tab__num" id="sang_fav_num">0</span>
+        </button>
+        <button class="sang_tab" type="button" data-pane="sang_pane_history" role="tab" aria-selected="false">
+          阅读历史 <span class="sang_tab__num" id="sang_history_num">0</span>
+        </button>
+        <button class="sang_tab" type="button" data-pane="sang_pane_settings" role="tab" aria-selected="false">
+          账号设置
+        </button>
+      </div>
+
+      <section class="sang_pane sang_is_active" id="sang_pane_fav" role="tabpanel">
+        <div class="sang_result_bar">
+          <span>收藏的作品会保存在本地，换设备需要重新收藏</span>
+          <a class="sang_btn sang_btn--ghost sang_btn--sm" href="category.html">去发现更多</a>
+        </div>
+        <div id="sang_fav_list"></div>
+      </section>
+
+      <section class="sang_pane" id="sang_pane_history" role="tabpanel">
+        <div class="sang_result_bar">
+          <span>最近阅读的章节会自动记录，最多保留 12 条</span>
+          <button class="sang_btn sang_btn--ghost sang_btn--sm" type="button" id="sang_history_clear">清空历史</button>
+        </div>
+        <div id="sang_history_list"></div>
+      </section>
+
+      <section class="sang_pane" id="sang_pane_settings" role="tabpanel">
+        <div class="sang_panel">
+          <div class="sang_setting_row">
+            <span class="sang_setting_row__label">头像</span>
+            <div class="sang_setting_row__body sang_avatar_picker">
+              <img id="sang_avatar_preview" src="assets/img/avatar/a1.svg" alt="头像预览">
+              <label class="sang_btn sang_btn--ghost sang_btn--sm sang_upload_btn">
+                <svg class="sang_icon sang_icon--sm"><use href="assets/img/icons.svg#i-upload"></use></svg>
+                上传本地图片
+                <input type="file" id="sang_avatar_file" accept="image/*">
+              </label>
+              <span class="sang_tip">支持 JPG / PNG，图片仅在本地预览</span>
+            </div>
+          </div>
+          <div class="sang_setting_row">
+            <label class="sang_setting_row__label" for="sang_nickname">昵称</label>
+            <div class="sang_setting_row__body">
+              <input class="sang_input" id="sang_nickname" maxlength="12" placeholder="请输入昵称">
+              <span class="sang_tip">2-12 个字符</span>
+            </div>
+          </div>
+          <div class="sang_setting_row">
+            <label class="sang_setting_row__label" for="sang_sign">个性签名</label>
+            <div class="sang_setting_row__body">
+              <input class="sang_input" id="sang_sign" maxlength="40" placeholder="写一句喜欢的话">
+            </div>
+          </div>
+          <div class="sang_setting_row">
+            <span class="sang_setting_row__label">站点主题</span>
+            <div class="sang_setting_row__body">
+              <button class="sang_chip" type="button" data-theme-choice="dark">暗色模式</button>
+              <button class="sang_chip" type="button" data-theme-choice="light">亮色模式</button>
+            </div>
+          </div>
+          <div class="sang_setting_row">
+            <span class="sang_setting_row__label">本地数据</span>
+            <div class="sang_setting_row__body">
+              <button class="sang_btn sang_btn--ghost sang_btn--sm" type="button" id="sang_reset_data">清除收藏与历史</button>
+              <span class="sang_tip">仅清除本站保存在浏览器的数据</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:12px;margin-top:22px;flex-wrap:wrap">
+            <button class="sang_btn sang_btn--primary" type="button" id="sang_save_settings">保存设置</button>
+            <a class="sang_btn sang_btn--ghost" href="login.html">切换账号</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div data-sang-footer></div>
+
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/mine.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>腾讯动漫 · 作品详情 | 24001010912 吴君龙</title>
+  <meta name="description" content="腾讯动漫风格仿站作品详情页：简介、章节目录、读者评分与评论。">
+  <meta name="theme-color" content="#07080d">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <script>document.documentElement.dataset.theme = localStorage.getItem('sang_theme') || 'dark';</script>
+</head>
+<body data-page="detail">
+  <div data-sang-header></div>
+
+  <main id="sang_main" class="sang_page">
+    <div class="sang_container">
+      <nav class="sang_crumb" style="padding-top:22px" aria-label="面包屑">
+        <a href="index.html">首页</a>
+        <svg class="sang_icon"><use href="assets/img/icons.svg#i-arrow-right"></use></svg>
+        <a href="category.html" id="sang_crumb_cat">分类</a>
+        <svg class="sang_icon"><use href="assets/img/icons.svg#i-arrow-right"></use></svg>
+        <span id="sang_crumb_title">作品详情</span>
+      </nav>
+
+      <div class="sang_detail">
+        <aside class="sang_detail__aside">
+          <div class="sang_detail__cover" id="sang_detail_cover">
+            <div class="sang_skeleton__box" style="aspect-ratio:3/4"></div>
+          </div>
+          <a class="sang_btn sang_btn--primary sang_btn--block" id="sang_read_btn" href="#">
+            <svg class="sang_icon sang_icon--sm"><use href="assets/img/icons.svg#i-play"></use></svg>
+            开始阅读
+          </a>
+          <button class="sang_btn sang_btn--ghost sang_btn--block sang_fav" id="sang_fav_btn" type="button">
+            <svg class="sang_icon sang_icon--sm"><use href="assets/img/icons.svg#i-heart"></use></svg>
+            <span>收藏</span>
+          </button>
+          <p class="sang_tip" style="margin-top:12px;text-align:center" id="sang_detail_note">加载中…</p>
+        </aside>
+
+        <div>
+          <div id="sang_detail_head"></div>
+          <div class="sang_detail__stats" id="sang_detail_stats"></div>
+
+          <div class="sang_panel">
+            <div class="sang_block__head" style="margin-bottom:12px">
+              <h3 class="sang_block__title" style="font-size:17px">作品简介</h3>
+            </div>
+            <div class="sang_synopsis sang_is_clamped" id="sang_synopsis"><p>正在加载作品简介…</p></div>
+            <button class="sang_synopsis__toggle" id="sang_synopsis_toggle" type="button">
+              展开全部
+              <svg class="sang_icon sang_icon--sm"><use href="assets/img/icons.svg#i-chevron-down"></use></svg>
+            </button>
+            <div class="sang_chips" id="sang_detail_tags" style="margin-top:16px"></div>
+          </div>
+
+          <section class="sang_block">
+            <div class="sang_block__head">
+              <h3 class="sang_block__title">章节目录</h3>
+              <span class="sang_block__count" id="sang_chapter_count"></span>
+              <div class="sang_block__tools">
+                <span class="sang_tip" id="sang_chapter_update"></span>
+                <button class="sang_sort_btn" id="sang_chapter_sort" type="button">
+                  <svg class="sang_icon sang_icon--sm"><use href="assets/img/icons.svg#i-filter"></use></svg>
+                  <span>倒序</span>
+                </button>
+              </div>
+            </div>
+            <div class="sang_chapters" id="sang_chapters"></div>
+          </section>
+
+          <section class="sang_block">
+            <div class="sang_block__head">
+              <h3 class="sang_block__title">读者评论</h3>
+              <span class="sang_block__count" id="sang_comment_count"></span>
+            </div>
+            <div class="sang_panel">
+              <form class="sang_comment_form" id="sang_comment_form">
+                <div class="sang_rating">
+                  <span class="sang_tip">给出你的评分</span>
+                  <div class="sang_rating__stars" id="sang_rating_stars">
+                    <button class="sang_rating__star" type="button" data-score="1" aria-label="1 星"><svg class="sang_icon"><use href="assets/img/icons.svg#i-star"></use></svg></button>
+                    <button class="sang_rating__star" type="button" data-score="2" aria-label="2 星"><svg class="sang_icon"><use href="assets/img/icons.svg#i-star"></use></svg></button>
+                    <button class="sang_rating__star" type="button" data-score="3" aria-label="3 星"><svg class="sang_icon"><use href="assets/img/icons.svg#i-star"></use></svg></button>
+                    <button class="sang_rating__star" type="button" data-score="4" aria-label="4 星"><svg class="sang_icon"><use href="assets/img/icons.svg#i-star"></use></svg></button>
+                    <button class="sang_rating__star" type="button" data-score="5" aria-label="5 星"><svg class="sang_icon"><use href="assets/img/icons.svg#i-star"></use></svg></button>
+                  </div>
+                  <span class="sang_rating__text" id="sang_rating_text">点击星星打分</span>
+                </div>
+                <textarea class="sang_textarea" id="sang_comment_input" maxlength="200" placeholder="说点什么吧，友善的评论会被更多人看到…" aria-label="评论内容"></textarea>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+                  <span class="sang_tip"><span id="sang_comment_typed">0</span>/200</span>
+                  <button class="sang_btn sang_btn--primary sang_btn--sm" type="submit">发布评论</button>
+                </div>
+              </form>
+              <div id="sang_comments"></div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <section class="sang_related">
+        <div class="sang_section__head">
+          <h2 class="sang_section__title">你可能还喜欢</h2>
+          <p class="sang_section__desc">同类型的口碑作品</p>
+          <a class="sang_section__more" href="category.html">更多作品
+            <svg class="sang_icon sang_icon--sm"><use href="assets/img/icons.svg#i-arrow-right"></use></svg>
+          </a>
+        </div>
+        <div class="sang_grid" id="sang_related"></div>
+      </section>
+    </div>
+  </main>
+
+  <div data-sang-footer></div>
+
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/detail.js"></script>
+</body>
+</html>

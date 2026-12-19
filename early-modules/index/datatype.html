@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="container">
+
+    </div>
+    <script>
+        var a = 5, b = 10;
+        //控制台输出
+        console.log(a++);
+        console.log(b-a>0?a:b);
+        console.log(true&&false,false||true,!true);
+        var str = "hello world",num = 10,ble=true,ud,boj = {name:"张三",age:20},arr = [1,2,3,4,5];
+        console.log(typeof str,typeof num,typeof ble,typeof ud,typeof obj,typeof arr);
+        //浮点小数不能用二进制精确存储，js不能用==或===来判断两个浮点数是否相等
+        console.log(0.1+0.2==0.3);
+        //字符类型自动转换，+将数字转换为字符串，-只能用于数字运算
+        //nan与任何变量都不相等，包括它自己
+        console.log('1'+1,1-"1",'11'+1-1); 
+        console.log("a"-1);  
+        console.log(NaN==NaN,NaN===NaN,isNaN(NaN),isNaN("abc"));
+        console.log(parseInt('12.9'));
+        //写一个数7游戏，100以内，7的倍数或者含有7的数字不显示，其他输出数字本身，在网页中显示网格状居中
+        document.write('<div style="display: grid; grid-template-columns: repeat(10, 1fr); gap: 10px; text-align: center;">');
+        for(var i=1;i<=100;i++){
+            if(i%7==0||i.toString().indexOf('7')!=-1){
+                continue;
+            }
+            document.write('<div>'+i+'</div>');
+        }
+        document.write('</div>');
+    </script>
+</body>
+</html>
